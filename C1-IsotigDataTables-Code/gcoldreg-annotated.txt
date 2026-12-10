@@ -1,0 +1,5 @@
+isogroup209785	Kinase D-interacting substrate of 220 kDa OS=Homo sapiens GN=KIDINS220 PE=1 SV=3 E(blastx)=3e-12
+isogroup247362	Ribulose bisphosphate carboxylase, chloroplastic OS=Heterocapsa triquetra GN=rbcL PE=2 SV=1 E(blastx)=2e-33
+isogroup221135	Fucoxanthin-chlorophyll a-c binding protein F, chloroplastic (Fragment) OS=Macrocystis pyrifera GN=FCPF PE=2 SV=1 E(blastx)=2e-39
+isogroup226975	Actin OS=Toxoplasma gondii GN=ACT1 PE=3 SV=1 E(blastx)=9e-146
+isogroup230658	Cell wall alpha-1,3-glucan synthase mok13 OS=Schizosaccharomyces pombe (strain 972 / ATCC 24843) GN=mok13 PE=3 SV=2 E(blastx)=2e-68

@@ -1,0 +1,36 @@
+
+ ###In bash 
+##remove "" from tophits files 
+#tr -d '"' < Speciestopgenes.txt > SpeciesDN.txt
+
+##Identify geneids
+#awk 'FNR==NR { desc[$1] = substr($0, index($0,$1)); next } $1 in desc { print $0, desc[$1] }' ../Annotations/species_iso2gene.tab SpeciesDN.txt > SpeciesDN-anntable.txt
+
+
+##Note that for amil datasets I have to manually call unambigious/specific "GN" based on annotation method used for that transcriptome/genome. Below code won't work for Amil. 
+
+#####!/usr/bin/env bash to extract gn and expression - 4 downstream gene ontology
+#!/usr/bin/env bash
+
+echo -e annotation.txt
+
+while IFS= read -r line; do
+    # isogroup = first field
+    ISO=$(echo "$line" | awk '{print $1}')
+
+    # GN= extraction
+    GN=$(echo "$line" | grep -o "GN=[A-Za-z0-9_-]*" | sed 's/GN=//')
+
+    # Up/Down-regulated extraction
+    REG=$(echo "$line" | grep -oE "Up-regulated|Down-regulated")
+
+    printf "%s\t%s\t%s\n" "$ISO" "$GN" "$REG"
+done < annotation.txt > annotation-gene.txt
+
+
+##just extract GN by upreg or downreg column 
+
+awk '$3=="Up-regulated" { print $2 }' annotation-gene.txt > upregreggene.txt
+
+awk '$3=="Down-regulated" { print $2 }' annotation-gene.txt > downreggene.txt
+

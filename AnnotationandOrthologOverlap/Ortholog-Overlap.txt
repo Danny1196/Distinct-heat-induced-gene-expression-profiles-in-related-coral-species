@@ -1,0 +1,126 @@
+
+library(dplyr)
+
+##also load the adaptive baseline and adaptive day 17 orthologs for all species
+setwd("C:/Users/danie/OneDrive/Documents/USC_CEE_Lab/Symbiosis_GE/BetweenSpeciesAnalysis/")
+
+##eve shared
+m <- "eve-shared-allorthos-baselined17.csv"
+eveshared <- read.csv(m)
+eveshared$rownames <- eveshared$gene
+
+##eve plastic
+m <- "eve-plastic-allorthos-baselined17.csv"
+eveplastic <- read.csv(m)
+eveplastic$rownames <- eveplastic$gene
+
+setwd("C:/Users/danie/OneDrive/Documents/USC_CEE_Lab/Symbiosis_GE/BetweenSpeciesAnalysis/Amil-Maqe/Amil-Maqe-Tables for Analysis and Code")
+
+##load top genes data
+load("topgenes-ao1.RData")
+load("topgenes-ao3.RData")
+load("topgenes-ao17.RData")
+load("topgenes-mo1.RData")
+load("topgenes-mo17.RData")
+
+inner_join(top_genes_ao1, top_genes_ao3, by = "rownames") ##nothing shared
+inner_join(top_genes_ao1, top_genes_ao17, by = "rownames") ##nothing shared
+inner_join(top_genes_ao1, top_genes_mo1, by = "rownames") ##1  ortholog shared - 1803,  downregulated in both species ##annotation in amil Inner centromere protein (INCENP), C-terminal domain
+inner_join(top_genes_ao1, top_genes_mo17, by = "rownames") ##No ortholog shared
+inner_join(top_genes_ao3, top_genes_ao17, by = "rownames") ##No ortholog shared
+inner_join(top_genes_ao3, top_genes_mo1, by = "rownames") ##No ortholog shared
+inner_join(top_genes_ao3, top_genes_mo17, by = "rownames") ##No ortholog shared
+inner_join(top_genes_ao17, top_genes_mo17, by = "rownames") ##3 othologs shared - upregulated in both species , 12442 ##no annotation, 2641 ##Maqe annotation ERG and related ETS transcription factors ; SAM pointed domain-containing ETS transcription factor E=7e-89, 3103 ##maqe annotation Protein phosphatase 1 regulatory subunit 27
+inner_join(top_genes_mo1, top_genes_mo17, by = "rownames") ##5 orthologs shared, 13829 up/down, 4216 down/up, 5375 down, 3784 down, 3581 down/up
+
+top_genes_ao1
+
+setwd("C:/Users/danie/OneDrive/Documents/USC_CEE_Lab/Symbiosis_GE/BetweenSpeciesAnalysis/Gcol-Plob")
+
+###Seeing overlap between top genes
+load("topgenes-pg17.RData")
+load("topgenes-go3.RData")
+load("topgenes-go17.RData")
+
+inner_join(top_genes_go3, top_genes_go17, by = "rownames") ##nothing shared
+inner_join(top_genes_go3, top_genes_pg17, by = "rownames") ##nothing shared
+inner_join(top_genes_go17, top_genes_pg17, by = "rownames") ##nothing shared
+
+setwd("C:/Users/danie/OneDrive/Documents/USC_CEE_Lab/Symbiosis_GE/BetweenSpeciesAnalysis/Gast-Gach")
+
+##check for overlap with the two top gene files
+
+load("top_genes_gast1.RData")
+load("top_genes_gach_ortho17.RData")
+
+inner_join(top_genes_gast1, top_genes_gach_ortho17, by = "rownames") ##nothing shared
+
+
+##Check overlap between all samples
+
+##Nothing shared for gast
+inner_join(top_genes_gast1, top_genes_mo1, by = "rownames") ##nothing shared
+inner_join(top_genes_gast1, top_genes_mo17, by = "rownames") ##nothing shared
+inner_join(top_genes_gast1, top_genes_ao1, by = "rownames") ##nothing shared
+inner_join(top_genes_gast1, top_genes_ao3, by = "rownames") ##nothing shared
+inner_join(top_genes_gast1, top_genes_ao17, by = "rownames") ##nothing shared
+inner_join(top_genes_gast1, top_genes_go3, by = "rownames") ##nothing shared
+inner_join(top_genes_gast1, top_genes_go17, by = "rownames") ##nothing shared
+inner_join(top_genes_gast1, top_genes_pg17, by = "rownames") ##nothing shared
+
+##Comparison gach to other species
+inner_join(top_genes_gach_ortho17, top_genes_mo1, by = "rownames") ##nothing shared
+inner_join(top_genes_gach_ortho17, top_genes_mo17, by = "rownames") ##One ortholog shared, 3172 - upreg in Gach, downreg in Maqe ##maqe annotation Programmed cell death protein 10
+inner_join(top_genes_gach_ortho17, top_genes_ao1, by = "rownames") ##nothing shared
+inner_join(top_genes_gach_ortho17, top_genes_ao3, by = "rownames") ##nothing shared
+inner_join(top_genes_gach_ortho17, top_genes_ao17, by = "rownames") ##1 ortholog shared - 3120 both upregulated ##aml annotation FOG: Zn-finger ; early growth response protein 1
+inner_join(top_genes_gach_ortho17, top_genes_go3, by = "rownames") ##3 orthologs shared , 3594 ##no annotation, 1075 - no annotation , 4572 - Biogenesis of lysosome-related organelles complex 1 subunit 1 annotation in Gcol - all upreg in Gach. First two downreg and last upreg in Gcol
+inner_join(top_genes_gach_ortho17, top_genes_go17, by = "rownames") ##nothing shared
+inner_join(top_genes_gach_ortho17, top_genes_pg17, by = "rownames") ##1 shared, 1442. Upreg in Gach, downreg in Plob ##Coiled-coil domain-containing protein
+
+
+
+##GcolD3
+inner_join(top_genes_go3, top_genes_mo1, by = "rownames") ##nothing shared
+inner_join(top_genes_go3, top_genes_mo17, by = "rownames") ##nothing shared
+inner_join(top_genes_go3, top_genes_ao1, by = "rownames") ##nothing shared
+inner_join(top_genes_go3, top_genes_ao3, by = "rownames") ##nothing shared
+inner_join(top_genes_go3, top_genes_ao17, by = "rownames") ##2 ortholog shared - 3795 upreg gcol, downreg amil ##anottated in amil Mitogen-activated protein kinase , 5447 downreg gcol, upreg amil - amil annotation F-box protein 3 - plob annotation Polymerase delta-interacting protein 2
+
+##GcolD17
+inner_join(top_genes_go17, top_genes_mo1, by = "rownames") ##nothing shared
+inner_join(top_genes_go17, top_genes_mo17, by = "rownames") ##nothing shared
+inner_join(top_genes_go17, top_genes_ao1, by = "rownames") ##nothing shared
+inner_join(top_genes_go17, top_genes_ao3, by = "rownames") ##nothing shared
+inner_join(top_genes_go17, top_genes_ao17, by = "rownames") ##nothing shared
+
+##PlobD17
+inner_join(top_genes_pg17, top_genes_mo1, by = "rownames") ##1 ortholog 3581 , upreg in Plob downreg in Maqe Myosin class II heavy chain  annotated in plob
+inner_join(top_genes_pg17, top_genes_mo17, by = "rownames") ##3 orthologs shared , 4854 - Glycylpeptide N-tetradecanoyltransferase 2, 6628 Uncharacterized conserved coiled-coil protein - annotated in plob, 3581  Myosin class II heavy chain - annotated in Plob all upreg
+inner_join(top_genes_pg17, top_genes_ao1, by = "rownames") ##nothing shared
+inner_join(top_genes_pg17, top_genes_ao3, by = "rownames") ##nothing shared
+inner_join(top_genes_pg17, top_genes_ao17, by = "rownames") ##1 ortholog shared - 4119 both upregulated - annotation is Calumenin
+inner_join(top_genes_pg17, top_genes_go3, by = "rownames") #nothing shared
+
+
+###Check any Day 17 species top orthologs with eve baseline orthologss
+
+##plastic response
+inner_join(top_genes_ao17, eveplastic, by = "rownames")
+inner_join(top_genes_mo17, eveplastic, by = "rownames")
+inner_join(top_genes_go17, eveplastic, by = "rownames")
+inner_join(top_genes_gach_ortho17, eveplastic, by = "rownames")
+inner_join(top_genes_pg17, eveplastic, by = "rownames")
+##No overlap
+
+##shared response
+a17eve <- inner_join(top_genes_ao17, eveshared, by = "rownames") ##There is an overlap of 6 orthologs
+m17eve <- inner_join(top_genes_mo17, eveshared, by = "rownames") ##There is an overlap of 2 orthologs
+#inner_join(top_genes_go17, eveshared, by = "rownames") ##No overlap
+ga17eve <- inner_join(top_genes_gach_ortho17, eveshared, by = "rownames") ##There is an overlap of 3 orthologs
+p17eve <- inner_join(top_genes_pg17, eveshared, by = "rownames") ##There is an overlap of 2 orthologs
+
+write.csv(a17eve, "C:/Users/danie/OneDrive/Documents/USC_CEE_Lab/Symbiosis_GE/BetweenSpeciesAnalysis/a17-eve-overlap.csv" )
+write.csv(m17eve, "C:/Users/danie/OneDrive/Documents/USC_CEE_Lab/Symbiosis_GE/BetweenSpeciesAnalysis/m17-eve-overlap.csv" )
+write.csv(ga17eve, "C:/Users/danie/OneDrive/Documents/USC_CEE_Lab/Symbiosis_GE/BetweenSpeciesAnalysis/ga17-eve-overlap.csv" )
+write.csv(p17eve, "C:/Users/danie/OneDrive/Documents/USC_CEE_Lab/Symbiosis_GE/BetweenSpeciesAnalysis/p17-eve-overlap.csv" )

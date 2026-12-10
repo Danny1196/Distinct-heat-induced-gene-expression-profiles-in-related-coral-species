@@ -1,0 +1,20 @@
+isogroup232362	Calreticulin OS=Caenorhabditis elegans GN=crt-1 PE=1 SV=1 E(blastx)=3e-82
+isogroup214284	Calcium-activated potassium channel slowpoke OS=Drosophila melanogaster GN=slo PE=1 SV=3 E(blastx)=3e-21
+isogroup264520	Coiled-coil domain-containing protein 151 OS=Mus musculus GN=Ccdc151 PE=2 SV=1 E(blastx)=8e-26
+isogroup244486	Tartrate-resistant acid phosphatase type 5 OS=Sus scrofa GN=ACP5 PE=1 SV=4 E(blastx)=1e-10
+isogroup226229	Photosystem II CP47 reaction center protein OS=Odontella sinensis GN=psbB PE=3 SV=1 E(blastx)=7e-143
+isogroup55822	COBW domain-containing protein 5 OS=Homo sapiens GN=CBWD5 PE=2 SV=1 E(blastx)=1e-50
+isogroup188954	6-hydroxynicotinate 3-monooxygenase OS=Pseudomonas fluorescens PE=1 SV=1 E(blastx)=5e-26
+isogroup50238	Threonine synthase-like 2 OS=Danio rerio GN=thnsl2 PE=2 SV=1 E(blastx)=1e-105
+isogroup111167	Dehydrogenase/reductase SDR family member 1 OS=Mus musculus GN=Dhrs1 PE=2 SV=1 E(blastx)=2e-28
+isogroup264674	Coronin-6 OS=Mus musculus GN=Coro6 PE=2 SV=1 E(blastx)=4e-103
+isogroup119746	Putative sodium-coupled neutral amino acid transporter 11 OS=Mus musculus GN=Slc38a11 PE=2 SV=2 E(blastx)=4e-11
+isogroup214228	Receptor-interacting serine/threonine-protein kinase 4 OS=Homo sapiens GN=RIPK4 PE=1 SV=1 E(blastx)=2e-12
+isogroup58373	Probable methyltransferase BTM2 homolog OS=Drosophila melanogaster GN=CG3570 PE=2 SV=1 E(blastx)=2e-11
+isogroup273252	D-tyrosyl-tRNA(Tyr) deacylase 1 OS=Mus musculus GN=Dtd1 PE=1 SV=2 E(blastx)=5e-41
+isogroup209571	Putative acyl-CoA-binding protein OS=Schizosaccharomyces pombe (strain 972 / ATCC 24843) GN=SPBC1539.06 PE=3 SV=1 E(blastx)=9e-13
+isogroup153148	Vegetative incompatibility protein HET-E-1 OS=Podospora anserina GN=HET-E1 PE=3 SV=1 E(blastx)=7e-21
+isogroup263850	Cysteine proteinase RD21a OS=Arabidopsis thaliana GN=RD21A PE=1 SV=1 E(blastx)=7e-88
+isogroup119366	Protease Do-like 9 OS=Arabidopsis thaliana GN=DEGP9 PE=1 SV=1 E(blastx)=2e-47
+isogroup52800	E3 ubiquitin-protein ligase RNF138 OS=Xenopus laevis GN=rnf138 PE=1 SV=1 E(blastx)=1e-06
+isogroup194487	Pepsin-2B OS=Gadus morhua PE=1 SV=1 E(blastx)=3e-18

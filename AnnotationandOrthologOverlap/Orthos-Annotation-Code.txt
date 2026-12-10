@@ -1,0 +1,32 @@
+
+#tr -d '"' < Speciestopgenes.txt > SpeciesDN.txt
+
+##Get seqs from orthos
+awk 'NR==FNR { seq[$2]=$1; next }
+     { if ($1 in seq) print seq[$1], $0 }' Seq2ortho.txt SpeciesDN.txt
+
+##get isos from orthos 
+#awk 'FNR==NR { desc[$1] = substr($0, index($0,$1)); next } $1 in desc { print $0, desc[$1] }'
+
+##get genes from isos 
+awk 'NR==FNR { ann[$1]=$0; next }
+     { iso=$2; print $0, ann[iso] }' 
+
+##get genes 
+while IFS= read -r line; do
+    # isogroup = first field
+    ISO=$(echo "$line" | awk '{print $1}')
+
+    # GN= extraction
+    GN=$(echo "$line" | grep -o "GN=[A-Za-z0-9_-]*" | sed 's/GN=//')
+
+    # Up/Down-regulated extraction
+    REG=$(echo "$line" | grep -oE "Up-regulated|Down-regulated")
+
+    printf "%s\t%s\t%s\n" "$ISO" "$GN" "$REG"
+done < annotation.txt > annotation-gene.txt
+
+##Get upreg and downreg genes 
+awk '$3=="Up-regulated" { print $2 }' annotation-gene.txt > upregreggene.txt
+
+awk '$3=="Down-regulated" { print $2 }' annotation-gene.txt > downreggene.txt

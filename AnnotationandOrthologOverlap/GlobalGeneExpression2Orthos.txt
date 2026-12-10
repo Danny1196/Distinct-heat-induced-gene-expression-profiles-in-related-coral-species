@@ -1,0 +1,11 @@
+##Identifying orthologs from global gene expression dataset 
+
+##first get sequences into annotation tables that have isotig information
+awk 'NR==FNR { seq[$2]=$1; next }
+     { print $0, seq[$1] }' gcol_seq2iso.tab GcolD3-anngene.txt > GcolD3-anngene-seqs.txt
+
+##next get orthologs for any potential matching sequences 
+awk 'NR==FNR { ortho[$1]=$2; next }
+     { print $0, ortho[$4] }' gcol_seq2ortho.tsv GcolD3-anngene-seqs.txt > GcolD3-anngene-orthos.txt
+
+
