@@ -1,0 +1,261 @@
+##Post Symportal Relative Abundance Symbiont Community Plots and Beta Diversity Tests
+
+setwd("C:/Users/danie/OneDrive/Documents/USC_CEE_Lab/Symbiosis_GE/ITS2")
+
+##ITS2 Profile sheet upload
+
+df <- read.delim("DIV-abundance.txt",
+                  header = FALSE,
+                  sep = "\t",
+                  stringsAsFactors = FALSE,
+                  fill = TRUE,
+                  quote = "",
+                  check.names = FALSE)
+
+
+header <- df[1, ]
+header[1] <- "UID"        # first column name
+header[2] <- "SampleID"   # second column name
+colnames(df) <- header
+
+df <- df[-1, ]
+
+df[, -(1:2)] <- lapply(df[, -(1:2)], as.numeric)
+
+
+library(phyloseq)
+library(tidyverse)
+
+# Remove any existing rownames
+rownames(df) <- NULL
+
+# Now convert SampleID to rownames
+div <- df %>%
+  dplyr::select(-UID) %>%
+  tibble::column_to_rownames("SampleID")
+
+##Remove two rows
+#div <- rownames_to_column(div, var = "rownames")
+
+#div$rownames
+#rowstoremove <- c("Gast-C1-4-ITS2", "Plob-H1-2-ITS2")
+#div %>% dplyr::select(one_of(rowstoremove))
+#div %>% dplyr::filter(rownames != "Gast-C1-4-ITS2")
+#div %>% dplyr::filter(rownames != "Plob-H1-2-ITS2")
+
+div_tab <- otu_table(t(as.matrix(div)), taxa_are_rows = TRUE)
+
+##Phyloseq dataframe for all samples
+samdf<-read.csv("C:/Users/danie/OneDrive/Documents/USC_CEE_Lab/Symbiosis_GE/ITS2/GESym-ITS2-datasheet-2.csv")
+
+samdf <- sample_data(samdf)
+
+
+tax <- read.csv("C:/Users/danie/OneDrive/Documents/USC_CEE_Lab/Symbiosis_GE/ITS2/taxonomy.csv")
+
+rownames(tax) <- tax$ITS2.type.profile
+
+rownames(samdf) <- samdf$Sample.Names
+
+div_tab_tran <- div_tab %>%
+  as.data.frame() %>%
+  t() %>%
+  as.data.frame()
+
+
+
+tax_tab <- tax_table(as.matrix(tax))
+rownames(tax_tab)
+
+
+setdiff(rownames(tax_tab), taxa_names(div_tab))
+setdiff(taxa_names(div_tab), rownames(tax_tab))
+
+# Extract sample names from OTU table
+samps <- rownames(div_tab_tran)
+
+div_tab_tran
+samps
+
+##verifies that its2 profiles match between "Seq" table and taxonomy table
+setdiff(colnames(div_tab_tran), rownames(tax_tab))
+
+setdiff(row.names(div_tab_tran), samdf$Sample.Names)
+##two don't maetch between sample names in divtable and sample names in metadata
+#"Gast-C1-4-ITS2" "Plob-H1-2-ITS2"
+##For Gast sample mistaked number identifier, 2 for 3. So this is actually, Gast-C1-2 from my coral dataset
+setdiff(samdf$Sample.Names, row.names(div_tab_tran))
+#"Gast-C1-2-ITS2" "Plob-H3-2-ITS2"
+##character 0 after removing mislabled samples from samdf
+
+##Remove both samples from each dataset since labeling issue can not be traced confidently
+
+# Filter metadata to only those samples
+str(samdf)
+str(samps)
+head(samdf$Sample.Names)
+
+
+#samdf <- samdf[samps, , drop = FALSE]
+
+##Order sample names to match exact order in counts sheet
+samdf <- samdf[match(samps, samdf$Sample.Names), , drop = FALSE]
+
+
+samps
+
+samdf$Sample.Names
+# Ensure rownames match exactly
+rownames(samdf) <- samps
+rownames(div_tab_tran)
+rownames(samdf)
+
+colnames(div_tab_tran) == rownames(tax_tab)
+
+
+# Build phyloseq
+ps <- phyloseq(otu_table(div, taxa_are_rows  = FALSE), sample_data(samdf), tax_tab)
+
+
+##Building phyloseq object for all samples
+ps <- phyloseq(div_tab_tran, sample_data(samdf), tax)
+
+
+
+##Making a relative abundance plot for all bulk samples
+dat.glo <- tax_glom(ps, taxrank = "ITS2.type.profile")
+top15 <- names(sort(taxa_sums(dat.glo), decreasing=TRUE))[1:13]
+trans <- transform_sample_counts(dat.glo, function(OTU) OTU/sum(OTU))
+prune <- prune_taxa(top15, trans)
+dat.dataframe_ps <- psmelt(prune)
+
+##Different shades of a color represents a genus like:
+
+MyPalette_bulk  <- c("yellow2", "yellow3", "gold", "plum4", "magenta", "purple","purple4", "orange2", "steelblue", "navy", "green4", "red", "firebrick4", "midnightblue", "steelblue2", "royalblue", "lavender", "paleturquoise3","paleturquoise", "paleturquoise1", "lightblue",  "lightblue1", "slateblue4", "slateblue3", "slateblue2", "slateblue1", "purple4", "blueviolet", "purple", "lavender", "thistle3","mediumpurple4","firebrick", "firebrick3", "red", "pink", "mediumpurple4", "mediumpurple1")
+p1 <- ggplot(dat.dataframe_ps, aes(x=Sample.Names, y=Abundance, fill = ITS2.type.profile)) + geom_bar(stat= "identity", position = "fill") + facet_grid(~DayxT, scale="free")  + labs(y="Relative Abundance") + theme_bw() + scale_fill_manual(values=MyPalette_bulk)
+p1
+
+####Measuring beta diversity using bray curtis distance and non metric multi dimensional scaling (NMDS). I focused
+rowSums(otu_table(ps))
+
+##remove samples that have zero counts for oridnation
+ps <- prune_samples(sample_sums(ps) > 0, ps)
+
+library(phyloseq)
+library(vegan)
+ord<-ordinate(ps, method = "NMDS",distance = "bray")
+stressplot(ord)
+
+ord<-ordinate(ps, method = "PCoA",distance = "bray")
+
+
+#Beta Diversity plots
+
+##By treatment and species
+plot_ordination(ps,ord,type="Sample.Names",color="DayxT",shape="Sp") +geom_point(size=5,alpha=3)  + theme_bw()+ scale_color_manual(values=c( "turquoise1", "turquoise4", "turquoise", "orange", "orange4", "orange3"))
+
+##By species and treatment
+plot_ordination(ps,ord,type="Sample.Names",color="Sp",shape="DayxT") +geom_point(size=10,alpha=4)  + theme_bw()+ scale_color_manual(values=c( "grey30", "purple4", "red3", "yellow3", "forestgreen", "dodgerblue"))
+
+
+###Permanova testing to test the effect a variable, in this case treatment of family, has on the community composition
+##Its important to note this test does not tell you how different communities are
+library(ape)
+library(vegan)
+
+###Testing of a permanova requires the creation of a tree clustering the sequences contained in your dataset
+tree_ps = rtree(ntaxa(ps), rooted=TRUE, tip.label=taxa_names(ps))
+plot(tree_ps)
+##If sequence name is important to the analysis, would be important to swap that out for the seqeunce itself
+
+
+physeq = merge_phyloseq(ps, samdf, tree_ps)
+
+UF <- UniFrac(physeq)
+
+Samp_ps <- data.frame(sample_data(ps))
+
+
+#test for homogeneity of groups dispersions for each group set
+
+betaT=betadisper(UF, Samp_ps$Treatment)
+betaT
+permutest(betaT) # communities evenly dispersed
+
+betaS=betadisper(UF, Samp_ps$Sp)
+betaS
+permutest(betaS) # Dispersion even with some species spread have
+
+betaD=betadisper(UF, Samp_ps$Day)
+betaD
+permutest(betaD) # dispersion even
+
+#test for homogeneity of groups dispersions for each group set
+
+adonis2(UF~Day + Treatment + Sp, data = Samp_ps, by = "margin")
+##I used marginal effects of terms to test each variable that could shape symbiont community independently.
+##Only species tend to shape symbiont community structure, indicating that these communities are shaped by species independent of time or heat stress.
+
+#Permutation test for adonis under reduced model
+#Marginal effects of terms
+#Permutation: free
+#Number of permutations: 999
+
+#adonis2(formula = UF ~ Day + Treatment + Sp, data = Samp_ps, by = "margin")
+#Df SumOfSqs      R2       F Pr(>F)
+#Day         2   0.4473 0.01448  1.4006  0.190
+#Treatment   1   0.2834 0.00918  1.7748  0.105
+#Sp          5  15.2232 0.49297 19.0671  0.001 ***
+#  Residual   94  15.0099 0.48606
+#Total     102  30.8806 1.00000
+#---
+#  Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+##Check by species seperation
+
+####Color palette key for relative abundance plots from every taxa found in the entire dataset
+#A_1369 = gold2
+#A_1391 = gold1
+#A_1411 = khaki
+#A_1412 = yellow2
+#A4m = khaki1
+#B_1390 = orange4
+#B_1393 = orange3
+#B_1402 = orange2
+#B_1403 = orange1
+#B_1421 = tan
+#B1 = wheat2
+#B2 = wheat1
+#C_1365 = midnightblue
+#C_1366 = Blue4
+#C_1370 = Blue3
+#C_1372 = Blue2
+#C_1378 = Blue
+#C_1379 = royalblue2
+#C_1380 = Steelblue4
+#C_1381 = Steelblue
+#C_1382 = Steelblue3
+#C_1383 = Steelblue2
+#C_1384 = royalblue
+#C_1385 = dodgerblue
+#C_1388 = paleturquoise3
+#C_1399 = paleturquoise
+#C_1400 = paleturquoise1
+#C_1401 = lightblue
+#C_1405 = lightblue1
+#C_1418 = slateblue4
+#C_1419 = slateblue3
+#C_1420 = slateblue2
+#C_1427 = slateblue1
+#C15 = Purple4
+#C15-C15dq = blueviolet
+#C15-C15dq-C15dr = purple
+#C15-C15dq-C15dr-C_1365 = lavender
+#C15ch = Thistle
+#C15dq = mediumpurpl4
+#D_1389 = maroon
+#D1 = Firebrick3
+#D4 = orangered
+#F5.2 = Pink
+#C15dq = mediumpurple4
+#C15dr = mediumpurple1

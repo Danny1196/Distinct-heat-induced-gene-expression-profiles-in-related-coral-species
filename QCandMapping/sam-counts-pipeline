@@ -1,0 +1,313 @@
+
+
+
+
+##Following TagSeq code script, got counts for each seq for each species to their respective Isotig annotation file. This was for the species specific isotig analyses
+
+##Amil
+ls -1 *.sam | awk -F '-' '{print $1"-"$2"-"$3-$2}' > ID
+for file in $(cat ID); do     echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Amil/${file}.sam /scratch1/danielo7/Run_cat_dedup/Amil/amil_seq2iso.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Amil/${file}_counts.tab" >> todo; done
+
+##Gach
+ls -1 *.sam | awk -F '-' '{print $1"-"$2"-"$3-$2}' > ID
+for file in $(cat ID); do     echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Gach/${file}.sam /scratch1/danielo7/Run_cat_dedup/Gach/gach_seq2iso.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Gach/${file}_counts.tab" >> todo; done
+
+ls -1 *.sam | awk -F '-' '{print $1"-"$2"-"$3-$2}' > ID
+for file in $(cat ID); do     echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Gast/${file}.sam /scratch1/danielo7/Run_cat_dedup/Gast/gast_seq2iso.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Gast/${file}_counts.tab" >> todo; done
+ls -1 *.sam | awk -F '-' '{print $1"-"$2"-"$3-$2}' > ID
+for file in $(cat ID); do     echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Gcol/${file}.sam /scratch1/danielo7/Run_cat_dedup/Gcol/gcol_seq2iso.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Gcol/${file}_counts.tab" >> todo; done
+
+ls -1 *.sam | awk -F '-' '{print $1"-"$2"-"$3-$2}' > ID
+for file in $(cat ID); do     echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Maqe/${file}.sam /scratch1/danielo7/Run_cat_dedup/Maqe/maqe_seq2iso.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Maqe/${file}_counts.tab" >> todo; done
+
+ls -1 *.sam | awk -F '-' '{print $1"-"$2"-"$3-$2}' > ID
+for file in $(cat ID); do     echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Plob/${file}.sam /scratch1/danielo7/Run_cat_dedup/Plob/plob_seq2iso.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Plob/${file}_counts.tab" >> todo; done
+
+##Making counts matrixes for each species ortholog dataset or for the full species ortholog dataset.
+
+## Amil
+##For individual species counts
+Amil-C3-2-cat_counts.tab
+samcount.pl Amil-C3-2-cat_map.sam amil_seq2iso.tab aligner=gmapper > Amil-C3-2_counts.tab
+ Amil-C3-1-cat_counts.tab
+ samcount.pl Amil-C3-1-cat_map.sam amil_seq2iso.tab aligner=gmapper > Amil-C3-1_counts.tab
+ Amil-H1-2-cat_counts.tab
+ samcount.pl Amil-H1-2-cat_map.sam amil_seq2iso.tab aligner=gmapper > Amil-H1-2_counts.tab
+ CombineExpression.pl *_counts.tab > Amil_AllCounts.tab
+cat Amil_AllCounts.tab | sed -r 's/\/_counts.tab//g'
+sed 's/_counts\.tab//g' Amil_AllCounts.tab > Amil_AllCountsNH.tab
+
+##Gach
+Gach-H1-3-cat_counts.tab
+samcount.pl Gach-H1-3-cat_map.sam gach_seq2iso.tab aligner=gmapper > Gach-H1-3_counts.tab
+ Gach-H3-4-cat_counts.tab
+ samcount.pl Gach-H3-4-cat_map.sam gach_seq2iso.tab aligner=gmapper > Gach-H3-4_counts.tab
+
+ CombineExpression.pl *_counts.tab > Gach_AllCounts.tab
+ sed 's/_counts\.tab//g' Gach_AllCounts.tab > Gach_AllCountsNH.tab
+
+##Gcol
+ Gcol-HX-1-cat_counts.tab
+ samcount.pl Gcol-HX-1-cat_map.sam gcol_seq2iso.tab aligner=gmapper > Gcol-HX-1_counts.tab
+ CombineExpression.pl *_counts.tab > Gcol_AllCounts.tab
+ sed 's/_counts\.tab//g' Gcol_AllCounts.tab > Gcol_AllCountsNH.tab
+
+ ##Maqe
+ Maqe-CX-1-a_mapMaqe.sam
+Maqe-C3-4-cat_counts.tab
+samcount.pl Maqe-C3-4-cat_map.sam maqe_seq2iso.tab aligner=gmapper > Maqe-C3-4_counts.tab
+ Maqe-H3-1-cat_counts.tab
+ samcount.pl Maqe-H3-1-cat_map.sam maqe_seq2iso.tab aligner=gmapper > Maqe-H3-1_counts.tab
+ CombineExpression.pl *_counts.tab > Maqe_AllCounts.tab
+ sed 's/_counts\.tab//g' Maqe_AllCounts.tab > Maqe_AllCountsNH.tab
+
+##Gast
+**Gast-C3-1 only had its rep sequenced in 1r2
+ Gast-C3-2-cat
+ Gast-H3-1-cat_counts.tab
+ samcount.pl Gast-H3-1-cat_map.sam gast_seq2iso.tab aligner=gmapper > Gast-H3-1_counts.tab
+Gast-H3-4-cat_counts.tab
+samcount.pl Gast-H3-4-cat_map.sam gast_seq2iso.tab aligner=gmapper > Gast-H3-4_counts.tab
+CombineExpression.pl *_counts.tab > Gast_AllCounts.tab
+sed 's/_counts\.tab//g' Gast_AllCounts.tab > Gast_AllCountsNH.tab
+
+##Plob
+ Plob-C3-2-cat_counts.tab
+ samcount.pl Plob-C3-2-cat_map.sam gast_seq2iso.tab aligner=gmapper > Plob-C3-2_counts.tab
+ Plob-CX-1-cat_counts.tab
+ samcount.pl Plob-CX-1-cat_map.sam gast_seq2iso.tab aligner=gmapper > Plob-CX-1_counts.tab
+
+ CombineExpression.pl *_counts.tab > Plob_AllCounts.tab
+ sed 's/_counts\.tab//g' Plob_AllCounts.tab > Plob_AllCountsNH.tab
+
+
+##Gach-HX-2 has a 2 and 2b version. Keep that in mind when you check counts. May be a source of artifacts
+
+##Now for ortholog datasets
+
+##Have to actually take a step with the reference ortholog transcriptomes and make a list of consensus orthologs that occur in all 6 species.
+
+##Amil example
+
+seq     ortholog
+c013699 ORTHOMCL10000
+c009857 ORTHOMCL10002
+c024866 ORTHOMCL10003
+c006423 ORTHOMCL10005
+c000224m ORTHOMCL10008
+c021714 ORTHOMCL10013
+c022823 ORTHOMCL10014
+c027625 ORTHOMCL10019
+
+##Gach example
+
+seq          ortholog
+c82478_g1_i4 ORTHOMCL10000
+c74072_g1_i1 ORTHOMCL10002
+c69000_g1_i1 ORTHOMCL10005
+c66676_g1_i1 ORTHOMCL10013
+c83651_g1_i1 ORTHOMCL10014
+c61587_g1_i1 ORTHOMCL10019
+
+###This code matched the second column of each file to the isogroup.
+awk '
+{
+   key = $2  # Second column as key
+   values[key][$1] = 1  # Store first column values for each match
+   count[key]++  # Count occurrences
+}
+END {
+   for (k in count) {
+       if (count[k] == ARGC - 1) {  # Match must appear in ALL files
+           for (v in values[k])  # Retain first column values
+               print v, k
+       }
+   }
+}' amil_seq2ortho.tsv gach_seq2ortho.tsv gast_seq2ortho.tsv gcol_seq2ortho.tsv maqe_seq2ortho.tsv plob_seq2ortho.tsv > allsp_seq2ortho.tsv
+##Only a total of 2565 orthologs remained. I got this number by dividing the total number of rows, 15390 by 6.
+
+##Used allsp_seq2ortho to map all species counts files to their shared orthologs
+##generic code for it
+
+for file in $(cat ID); do echo "samcount.pl ~directory/${file}.sam  ~directory/all_seq2ortho.tsv aligner=gmapper > ~directory/${file}_ortho_counts.tab" >> todo; done
+CombineExpression.pl *_counts.tab > orthos_counts.txt
+sed 's/_ortho_counts\.tab//g' orthos_counts.txt  | head > orthos_matrix.txt
+
+###Next step is to use this allsp_seq2ortho file to make new individual species ortholog files.
+FNR == NR {seen[$2] = $0  next} $2 in seen { print seen[$2] }' amil_seq2ortho.tsv allsp_seq2ortho.tsv | uniq > amil_con_seq2ortho.tsv
+
+###Used this code. It is not the best as it makes repetitions of each row x6 as it was based on the previous code. But I just added uniq.
+##Remaking individual count files in each species directory in scratch1/danielo7/Run_cat_dedup/Mapped
+awk '
+{
+   key = $2  # Second column as key
+   values[key][$1] = 1  # Store first column values for each match
+   count[key]++  # Count occurrences
+}
+END {
+   for (k in count) {
+       if (count[k] == ARGC - 1) {  # Match must appear in ALL files
+           for (v in values[k])  # Retain first column values
+               print v, k
+       }
+   }
+}' amil_seq2ortho.tsv maqe_seq2ortho.tsv > am_ma_seq2ortho
+
+
+##For maqe and amil
+awk 'FNR == NR {seen[$2] = $0; next} $2 in seen { print seen[$2] }' amil_seq2ortho.tsv am_ma_seq2ortho.tsv | uniq > amil_macon_seq2ortho.tsv
+awk 'FNR == NR {seen[$2] = $0; next} $2 in seen { print seen[$2] }' maqe_seq2ortho.tsv am_ma_seq2ortho.tsv | uniq > maqe_amcon_seq2ortho.tsv
+
+###Total of 5254 shared unique orthologs.
+
+##For Gcol and Plob
+
+awk '
+{
+   key = $2  # Second column as key
+   values[key][$1] = 1  # Store first column values for each match
+   count[key]++  # Count occurrences
+}
+END {
+   for (k in count) {
+       if (count[k] == ARGC - 1) {  # Match must appear in ALL files
+           for (v in values[k])  # Retain first column values
+               print v, k
+       }
+   }
+}'  gcol_plcon_seq2ortho.tsv  plob_gccon_seq2ortho.tsv > pl_gc_seq2ortho.tsv
+
+awk 'FNR == NR {seen[$2] = $0; next} $2 in seen { print seen[$2] }' gcol_seq2ortho.tsv pl_gc_seq2ortho.tsv | uniq > gcol_plcon_seq2ortho.tsv
+awk 'FNR == NR {seen[$2] = $0; next} $2 in seen { print seen[$2] }' plob_seq2ortho.tsv pl_gc_seq2ortho.tsv | uniq > plob_gccon_seq2ortho.tsv
+
+###Total of 5618 shared orthologs.
+
+
+
+awk '
+{
+   key = $2  # Second column as key
+   values[key][$1] = 1  # Store first column values for each match
+   count[key]++  # Count occurrences
+}
+END {
+   for (k in count) {
+       if (count[k] == ARGC - 1) {  # Match must appear in ALL files
+           for (v in values[k])  # Retain first column values
+               print v, k
+       }
+   }
+}'  gach_seq2ortho.tsv  gast_seq2ortho.tsv > ga_gh_seq2ortho.tsv
+
+awk 'FNR == NR {seen[$2] = $0; next} $2 in seen { print seen[$2] }' gast_seq2ortho.tsv ga_gh_seq2ortho.tsv | uniq > gast_ghcon_seq2ortho.tsv
+awk 'FNR == NR {seen[$2] = $0; next} $2 in seen { print seen[$2] }' gach_seq2ortho.tsv ga_gh_seq2ortho.tsv | uniq > gach_gacon_seq2ortho.tsv
+
+##Total of 5320 shared orthologs
+
+##For Gast and Gach ###So small fix. Maqe-C1-8 or what I thought was sample 108 was actually sample 107 all along. Or Gach C1-2. Have to fix that and all files accordingly. Starting with mapping step.
+##Fixed this in the SRA upload, so this should not be an issue in any reanalyses.
+
+##For other C1 files will just rename them at the ortholog counts step, but again SRA data is updated to reflect corrected read.
+##So,
+
+Old names    New/Actual Names
+Gach-C1-1 = Gach-C1-1
+Maqe-C1-8 = Gach-C1-2
+Gach-C1-2 = Gach-C1-3
+Gach-C1-3 = Gach-C1-4
+Gach-C1-4 = Gach-C1-5
+Gach-C1-5 = Gach-C1-6
+Gach-C1-6 = Gach-C1-7
+
+##Export path for shrimper first
+export PATH=/scratch1/danielo7/Run_cat_dedup/clean/SHRiMP_2_2_3/bin:$PATH
+export PATH=/project2/ckenkel26/danielo7/SHRiMP_2_2_3/bin:$PATH
+
+###Map clean Maqe-C1-8 file to Gach and rename Gach-C1-2
+
+##Calling it 2b to not overide Gach-C1-2.sam which is actually Gach-C1-3.sam
+gmapper Maqe-C1-8_clean.fastq gach_ALL_iso.fasta -N 1 -o 2 --fastq --strata --qv-offset 33 > Gach-C1-2b.sam
+###Reads Mapped
+###Percentage
+###41% mapped and 16.4% had >qv10 scores
+##Reads mapped - 474491
+
+##get count table with shared gach-gast orthologs
+
+##samples concatenated in Gach
+C3-1
+HX-2
+H1-3
+H3-4
+samcount.pl Gach-C1-2b.sam gach_gacon_seq2ortho.tsv aligner=gmapper > Gach-C1-2_ortho_counts.tab
+
+##Put it all together
+
+CombineExpression.pl *_counts.tab > gach_ortho-counts.txt
+
+sed 's/_ortho_counts\.tab//g' gach_ortho-counts.txt > gach_orthocounts_gast.tab
+
+
+##For Gast
+##Sam files in this set that need concatination
+
+H3-1 and H3-1r
+H3-4  and H3-4r
+
+samcount.pl Gach-C1-2b.sam gast_ghcon_seq2ortho.tsv aligner=gmapper > Gach-C1-2_ortho_counts.tab
+
+
+CombineExpression.pl *_counts.tab > gast_ortho-counts.txt
+
+sed 's/_ortho_counts\.tab//g' gast_orthos-count.txt > gast_orthocounts_gach.tab
+
+
+###Repeated codes from line 122 to make ortho references for species pairs as opposed to all species
+awk '
+{
+   key = $2  # Second column as key
+   values[key][$1] = 1  # Store first column values for each match
+   count[key]++  # Count occurrences
+}
+END {
+   for (k in count) {
+       if (count[k] == ARGC - 1) {  # Match must appear in ALL files
+           for (v in values[k])  # Retain first column values
+               print v, k
+       }
+   }
+
+###
+
+
+
+salloc --nodes=1 --ntasks-per-node=1 --cpus-per-task=64 --time=2:00:00
+
+##Make Counts files based on species pairs orthologs
+for file in $(cat ID); do echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Mapped/Amil/${file}.sam /scratch1/danielo7/Run_cat_dedup/Mapped/amil_macon_seq2ortho.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Mapped/Amil/Amil2/${file}_ortho_counts.tab" >> todo; done
+for file in $(cat ID); do echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Mapped/Gach/${file}.sam /scratch1/danielo7/Run_cat_dedup/Mapped/gach_gacon_seq2ortho.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Mapped/Gach/Gach2/${file}_ortho_counts.tab" >> todo; done
+for file in $(cat ID); do echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Mapped/Gast/${file}.sam /scratch1/danielo7/Run_cat_dedup/Mapped/gast_ghcon_seq2ortho.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Mapped/Gast/Gast2/${file}_ortho_counts.tab" >> todo; done
+for file in $(cat ID); do echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Mapped/Gcol/${file}.sam /scratch1/danielo7/Run_cat_dedup/Mapped/gcol_plcon_seq2ortho.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Mapped/Gcol/Gcol2/${file}_ortho_counts.tab" >> todo; done
+for file in $(cat ID); do echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Mapped/Maqe/${file}.sam /scratch1/danielo7/Run_cat_dedup/Mapped/maqe_amcon_seq2ortho.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Mapped/Maqe/Maqe2/${file}_ortho_counts.tab" >> todo; done
+for file in $(cat ID); do echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Mapped/Plob/${file}.sam /scratch1/danielo7/Run_cat_dedup/Mapped/plob_gccon_seq2ortho.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Mapped/Plob/Plob2/${file}_ortho_counts.tab" >> todo; done
+
+####Combine expression in each species
+
+##For Amil
+CombineExpression.pl *_counts.tab > Amil-counts-ma.tab
+
+ sed 's/_ortho_counts\.tab//g' Amil-counts-ma.tab | head > Amil_orthocounts_ma.tab
+
+ ##repeat for other five species
+
+##Change todo file to,
+
+for file in $(cat ID); do echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Mapped/Amil/${file}.sam /scratch1/danielo7/Run_cat_dedup/Mapped/amil_con_seq2ortho.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Mapped/Amil/${file}_ortho_counts.tab" >> todo; done
+for file in $(cat ID); do echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Mapped/Gach/${file}.sam /scratch1/danielo7/Run_cat_dedup/Mapped/gach_con_seq2ortho.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Mapped/Gach/${file}_ortho_counts.tab" >> todo; done
+for file in $(cat ID); do echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Mapped/Gast/${file}.sam /scratch1/danielo7/Run_cat_dedup/Mapped/gast_con_seq2ortho.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Mapped/Gast/${file}_ortho_counts.tab" >> todo; done
+for file in $(cat ID); do echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Mapped/Gcol/${file}.sam /scratch1/danielo7/Run_cat_dedup/Mapped/gcol_con_seq2ortho.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Mapped/Gcol/${file}_ortho_counts.tab" >> todo; done
+for file in $(cat ID); do echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Mapped/Maqe/${file}.sam /scratch1/danielo7/Run_cat_dedup/Mapped/maqe_con_seq2ortho.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Mapped/Maqe/${file}_ortho_counts.tab" >> todo; done
+for file in $(cat ID); do echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Mapped/Plob/${file}.sam /scratch1/danielo7/Run_cat_dedup/Mapped/plob_con_seq2ortho.tsv aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Mapped/Plob/${file}_ortho_counts.tab" >> todo; done
+
+
+CombineExpression.pl *_counts.tab > combo.txt

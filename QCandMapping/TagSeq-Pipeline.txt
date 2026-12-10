@@ -1,0 +1,391 @@
+###Unzip all files - should start as perl scripts only read .fastq and not .fastq.gz
+gunzip yourfile.fastq.gz
+
+##singularity pull command to integrate bioperl programming.
+singularity pull bioperl.sif docker://bioperl/bioperl
+
+##Still have to cp bioperl.sf into my directory
+xargs -n 1 cp -v bioperl.sif
+
+###Moved all files from both runs into one folder Allseqs
+###Concatenate first and second libraries first
+
+###For cat files that need number change
+Changed 19 to 14 ##Eitherway sample was not traceble due to mislabeling. 
+107 to 108 ###Later realized that 107 should have stayed as 107. Leave as is. 
+
+##Changed sample numbers to sample names
+###For starters I swapped out the respective sample numbers for my samples for their Sample Names using a python script from Copilot
+##Programs to run python script
+import pandas as pd
+import os
+
+#Load dataframe - your reference CSV file that has the names you want to change your files to based on what they currently are. These are matching columns.
+df = pd.read_csv('csv file with columns for current starting name and column name to change to')
+
+#Make a name dictionary for the columns in your df
+name_dict = dict(zip(df['Sample Numbers'], df['Sample Names']))
+
+##This is the path where you want the program to be run
+folder_path = '/scratch1/danielo7/Run2'
+
+##Program for renaming file names. Note that this specifically only renames the first bit of text before the first underscore (the sample #number) and ##replaces it with its respective sample name.
+for filename in os.listdir(folder_path):
+ base_name = filename.split('_')[0]
+ if base_name in name_dict:
+    new_name = name_dict[base_name] + '_' + '_'.join(filename.split('_')[1:])
+    os.rename(os.path.join(folder_path, filename), os.path.join(folder_path, new_name))
+
+print("Files renamed successfully!")
+
+##save as rename.py
+
+###Still had to manually rename files that had 1 or 2 assigned to them by the seq facility after the first underscore. There are 8 in ###total for both runs. ###Also had to manually rename samples that had updated number assigned to them after checking. Reference GESym ###metadata. On this point need to transfer google sheets data to this excel since the excel has the naming mistakes.
+
+#Create sample list
+ ls -1 *001.fastq | awk -F '_' '{print $1}' | sort | uniq > ID
+
+###Set up conda environment
+
+module purge
+module load conda
+mamba create --name symseq
+mamba activate symseq
+
+###Import scripts 
+ cp $SCRIPTS/RemovePCRDups.pl
+ cp $SCRIPTS/TagTrimmer.pl
+
+####Now set up  bioperl to use perl scripts
+singularity pull bioperl.sif docker://bioperl/bioperl
+
+xargs -n 1 cp -v bioperl.sf
+
+###Set up conda environment
+
+module purge
+module load conda
+mamba create --name symseq
+mamba activate symseq
+
+ cp $SCRIPTS/RemovePCRDups.pl TagTrimmer.plcp $SCRIPTS/
+
+##preparing to remove pcr duplicates.
+
+while read -r file; do
+    echo singularity exec --bind /scratch1/danielo7/Run1 bioperl.sif perl RemovePCRDups.pl -i "${file}_L001_R1_001.fastq" -o "${file}.dedup.fastq" -j 5
+done < ID > todo
+
+while read -r file; do
+    echo singularity exec --bind /scratch1/danielo7/Run2 bioperl.sif perl RemovePCRDups.pl -i "${file}_L001_R1_001.fastq" -o "${file}.dedup.fastq" -j 5
+done < ID > todo
+
+####Explanation - while read -r file; do: This reads each line from the ID file into the variable file. Set up QFarray
+nano
+
+#!/bin/bash
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --partition=main
+#SBATCH --time=4:00:00
+##SBATCH --mem=
+#SBATCH --mail-type=END
+##SBATCH --mail-user=
+#SBATCH --array=1-212 ###Important as everyone one of your jobs will be run in parallel
+
+
+module purge
+eval "$(conda shell.bash hook)"
+conda activate biotools
+
+
+line=$(sed -n -e "$SLURM_ARRAY_TASK_ID p" todo)
+
+
+${line}
+
+#save as QFarray
+
+sbatch QFarray
+
+###Record read numbers from og fastq and dedup files then concatenate before next step
+
+#In Run1 missing 11 files - Amil-C1-1, Amil-C1-3,  Gach-C1-4, Gach-C1-6, Gast-C1-1, Gast-C1-2, Gcol-C1-1, Gcol-C1-2, Maqe-C1-2, 
+#Maqe-C1-6, Maqe-C3-4, Plob-C1-2
+
+#For Run2 missing 7 files, Plob-H3-5, Plob-H3-6, Plob-H3-7, Plob-H3-8, Plob-HX-1, Plob-HX-2, Plob-HX-3
+
+###Seperately deduplicated files from both runs that did not get processed in QFarray based on todo list.
+
+###Concatenate dedup files
+
+##Made a python program with copilot help to do this from two different directories with the recognition of matching sample names.
+
+nano
+
+#"import os from collections import defaultdict
+# Directories containing the files directory1 = "path_to_your_first_directory" directory2 = #"path_to_your_second_directory"
+# Create a dictionary to store file groups file_groups = defaultdict(list)
+ # Function to group files def #group_files(directory): for filename in os.listdir(directory): if filename.endswith(".fastq"): base_name = filename.split('_')[0]
+#file_groups[base_name].append(os.path.join(directory, filename))
+# Group files from both directories group_files(directory1) group_files(directory2)
+# #Concatenate files in each group for base_name, files in file_groups.items(): with open(f"{base_name}_concatenated.fastq", 'wb') as outfile: for fname in #files: with open(fname, 'rb') as infile: outfile.write(infile.read()) print(
+
+##saved as py_cat
+##python py_cat - all files with the same names before the first "_" were successfully concatenated from each respective dedup directory.
+
+
+##Create Samplelist
+ls -1 *.fastq | awk -F '_' '{print $1}' | sort | uniq > ID
+
+###Call todo list for Tag trimming test - same procedure as with deduplucation step. 
+for file in $(cat ID); do echo singularity exec --bind $PWD bioperl.sif perl TagTrimmer.pl -e 14 -i ${file}.dedup.fastq -o ${file}.NoAdap.fastq -j 5; done > ToDo.sh
+
+sbtach QFarray
+
+###Code worked this time as "GGG" motif was removed.
+
+#####clip clip clip - fastx clipper
+for file in $(cat ID); do echo fastx_clipper -a AAAAAAAA -l 20 -Q33 -i  /scratch1/danielo7/Run_cat_dedup/Tag-Trim/${file}.NoAdap.fastq -o /scratch1/danielo7/Run_cat_dedup/clip/${file}.clipper.fastq ; done > todo
+
+sbatch QFarray.sh ##added all the programs we upload in our launch scripts.
+
+###Removing ilumina adaptor
+for file in $(cat ID); do echo bbduk.sh in=/scratch1/danielo7/Run_cat_dedup/clip/${file}.clipper.fastq ref=/project/ckenkel_26/RefSeqs/adaptors.fasta stats=stats.txt k=12 overwrite=t out=scratch1/danielo7/Run_cat_dedup/bbduk/${file}.filter.fastq  ; done > todo
+
+sbatch QFarray.sh ##added all the programs we upload in our launch scripts.
+
+#####Now lets take out the bad reads  - fastqc
+
+#####
+
+for file in $(cat ID); do echo fastq_quality_filter -Q33 -q 20 -p 70 -i /scratch1/danielo7/Run_cat_dedup/bbduk/${file}.filter.fastq -o /scratch1/danielo7/Run_cat_dedup/clean/${file}_clean.fastq ; done > todo
+
+
+sbatch QFarray.sh ##added all the programs we upload in our launch scripts.
+
+
+##Now, what proportion of reads did we discard in each of these steps?
+
+####salloc --nodes=1 --ntasks-per-node=1 --cpus-per-task=32 --time=01:00:00
+
+##Getting reads before and after using launch script with wc -l *.fastq > "output for qc step". Saved as todo2. sbatch launch
+
+
+###Used this line below to get the sample names at each step to make sure the correct samples are making it through each step of the filter
+ls -1 *.fastq | awk -F '_' '{print $1}'
+
+
+####awk -F ' ' '{print $1}' - use this to separate the first line for read count
+
+
+###Mapping by species
+
+##First make directories to out put each mapping attempt
+##Plob mapping mkdir Plob-map
+##Maqe mapping mkdir Maqe-map
+##Gach mapping mkdir Gach-map
+##Gast mapping mkdir Gast-map
+##Amil mapping mkdir Amil-map
+##Gcol mapping mkdir Gcol-map
+
+#Get ID first
+ls -1 *fastq | awk -F '-' '{print $1"-"$2"-"$3-$2}' > ID
+
+for file in $(cat ID); do cat /scratch1/danielo7/Redo-GESym/clean/${file}.clean.fastq /scratch1/danielo7/GE_Sym/clean1/${file}.clean.fastq > /scratch1/danielo7/GE-Sym-cat/${file}_cat_clean.fastq; done
+
+###
+
+###Job slurm ids - start with
+
+#####Just Plob
+# Read each line from the ID file and create the to-do list
+while read -r file; do
+    echo "gmapper /scratch1/danielo7/Run_cat_dedup/clean/${file}_clean.fastq /scratch1/danielo7/Run_cat_dedup/clean/plob_ALL_iso.fasta -N 1 -o 2 --fastq --strata --qv-offset 33 > /scratch1/danielo7/Run_cat_dedup/clean/Plob-map/${file}_mapPlob.sam" >> todo-p
+done < ID
+echo "To-do list created successfully!"
+
+###Update, I found out Maqe-C1-8 (Number 108) was actually Gach-C1-2 (Number 107) so I redid count tables for individual total genes and ##orthologs with this updated labeling. For downstream Maqe samples I simply just removed Maqe-C1--8 but had to redo all sams and count ##tables for Gach data.
+
+#####Just Amil
+# Read each line from the ID file and create the to-do list
+while read -r file; do
+    echo "gmapper /scratch1/danielo7/Run_cat_dedup/clean/${file}_clean.fastq /scratch1/danielo7/Run_cat_dedup/clean/amil.fasta -N 1 -o 2 --fastq --strata --qv-offset 33 > /scratch1/danielo7/Run_cat_dedup/clean/Amil-map/${file}_mapAmil.sam" >> todo-a
+done < ID
+echo "To-do list created successfully!"
+
+##set up launch, QFarray kept failing with this command. But launch is a lot slower.
+sbatch launch
+
+#####Just Maqe
+# Read each line from the ID file and create the to-do list
+while read -r file; do
+    echo "gmapper /scratch1/danielo7/Run_cat_dedup/clean/${file}_clean.fastq /scratch1/danielo7/Run_cat_dedup/clean/maqe_ALL_iso.fasta -N 1 -o 2 --fastq --strata --qv-offset 33 > /scratch1/danielo7/Run_cat_dedup/clean/Maqe-map/${file}_mapMaqe.sam" >> todo-m
+done < ID
+echo "To-do list created successfully!"
+
+##set up launch, QFarray kept failing with this command. But launch is a lot slower.
+sbatch launch
+
+#####Just Gach
+# Read each line from the ID file and create the to-do list
+while read -r file; do
+    echo "gmapper /scratch1/danielo7/Run_cat_dedup/clean/${file}_clean.fastq /scratch1/danielo7/Run_cat_dedup/clean/gach_ALL_iso.fasta -N 1 -o 2 --fastq --strata --qv-offset 33 > /scratch1/danielo7/Run_cat_dedup/clean/Gach-map/${file}_mapGach.sam" >> todo-gch
+done < ID
+echo "To-do list created successfully!"
+
+##set up launch, QFarray kept failing with this command. But launch is a lot slower.
+sbatch launch
+
+#####Just Gast
+# Read each line from the ID file and create the to-do list
+while read -r file; do
+    echo "gmapper /scratch1/danielo7/Run_cat_dedup/clean/${file}_clean.fastq /scratch1/danielo7/Run_cat_dedup/clean/gast_ALL_iso.fasta -N 1 -o 2 --fastq --strata --qv-offset 33 > /scratch1/danielo7/Run_cat_dedup/clean/Gast-map/${file}_mapGast.sam" >> todo-gst
+done < ID
+echo "To-do list created successfully!"
+
+##set up launch, QFarray kept failing with this command. But launch is a lot slower.
+sbatch launch
+
+####Just Gcol
+# Read each line from the ID file and create the to-do list
+while read -r file; do
+    echo "gmapper /scratch1/danielo7/Run_cat_dedup/clean/${file}_clean.fastq /scratch1/danielo7/Run_cat_dedup/clean/gcol_ALL_iso.fasta -N 1 -o 2 --fastq --strata --qv-offset 33 > /scratch1/danielo7/Run_cat_dedup/clean/Gcol-map/${file}_mapGcol.sam" >> todo-gcol
+done < ID
+echo "To-do list created successfully!"
+
+##set up launch, QFarray kept failing with this command. But launch is a lot slower.
+sbatch launch
+
+##Get reads matched -
+
+grep 'Reads Matched' slurm*
+
+awk -F' ' '{print $3}' amil-rm.txt #read total
+
+awk -F' ' '{print $4}' amil-rm.txt #percentage
+
+##Repeat for other species/analyses.
+
+###Sam count perl script to make count data table mapped to isogroup for each reference.
+samcount.pl mapped.sam /scratch/data/TagSeq/reference_seq2iso.tab aligner=gmapper > count.tab
+
+###Make into launch scripts
+ls -1 *sam | awk -F '-' '{print $1"-"$2"-"$3-$2}' > ID
+
+while read -r file; do
+    echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Amil/${file}_mapAmil.sam /scratch1/danielo7/Run_cat_dedup/Amil/amil_seq2iso.tab aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Amil/${file}_counts.tab" >> todo-amil
+done < ID
+echo "To-do list created successfully!"
+
+while read -r file; do
+    echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Gach/${file}_mapGach.sam /scratch1/danielo7/Run_cat_dedup/Gach/gach_seq2iso.tab aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Gach/${file}_counts.tab" >> todo-gach
+done < ID
+echo "To-do list created successfully!"
+
+while read -r file; do
+    echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Maqe/${file}_mapMaqe.sam /scratch1/danielo7/Run_cat_dedup/Maqe/maqe_seq2iso.tab aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Maqe/${file}_counts.tab" >> todo-maqe
+done < ID
+echo "To-do list created successfully!"
+
+while read -r file; do
+    echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Gast/${file}_mapGast.sam /scratch1/danielo7/Run_cat_dedup/Gast/gast_seq2iso.tab aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Gast/${file}_counts.tab" >> todo-gast
+done < ID
+echo "To-do list created successfully!"
+
+while read -r file; do
+    echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Gcol/${file}_mapGcol.sam /scratch1/danielo7/Run_cat_dedup/Gcol/gcol_seq2iso.tab aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Gcol/${file}_counts.tab" >> todo-maqe
+done < ID
+echo "To-do list created successfully!"
+
+while read -r file; do
+    echo "samcount.pl /scratch1/danielo7/Run_cat_dedup/Plob/${file}_mapPlob.sam /scratch1/danielo7/Run_cat_dedup/Plob/plob_seq2iso.tab aligner=gmapper > /scratch1/danielo7/Run_cat_dedup/Plob/${file}_counts.tab" >> todo-maqe
+done < ID
+echo "To-do list created successfully!"
+
+##Check data
+qsub map.sh
+
+###Samples I removed from future analyses:
+##Table sed modifications to be readable in most R programs
+
+##Removed from downstream steps
+#Amil-C3-1
+#Amil-HX-1
+#Gach-C3-3
+#Gach-H1-6
+#Gast-C3-2r
+#Gast-HX-2
+#Gcol-CX-3
+
+
+##combine all counts for each sample
+CombineExpression.pl *_counts.tab > Amil_AllCounts.tab
+
+cat Amil_AllCounts.tab | sed 's/_counts.tab//g' > Amil_AllCountsNH.tab
+
+#Repeat for other 5 species
+
+###Preperation of Ortholog tables. Orthologs from Dixon and Kenkel 2019.
+
+###Next task make counts tab where sam seq id matches the respective species seq id. So the issue is that Plob-145 could map to cq05, but ##that does not mean that Amil-145, Maqe-145 etc will all map to cq05.
+###So I have to find what species specfic seq ids are orthologous to each other based on the sam seq id first then based on Dixon orthologs ##for specific gene id. 
+###This is how it looks in the txt Files
+
+
+####Just match orthologs to sam seqs per species using an awk command then concatenating all six species at the end.
+
+awk 'NR==FNR { map[$1] = $2; next } { split($2, a, "."); if (a[1] in map) print map[a[1]], $1 }' Amillepora.fa_Amillepora.fasta_seqTable.tsv m_singlecopyOrthos.tsv > amil_seq2ortho.tsv
+
+awk 'NR==FNR { map[$1] = $2; next } { split($2, a, "."); if (a[1] in map) print map[a[1]], $1 }' Gacrhelia.fa_Gacrhelia.fasta_seqTable.tsv m_singlecopyOrthos.tsv > gach_seq2ortho.tsv
+
+awk 'NR==FNR { map[$1] = $2; next } { split($2, a, "."); if (a[1] in map) print map[a[1]], $1 }' Gastreata.fa_Gastreata.fasta_seqTable.tsv m_singlecopyOrthos.tsv > gast_seq2ortho.tsv
+
+awk 'NR==FNR { map[$1] = $2; next } { split($2, a, "."); if (a[1] in map) print map[a[1]], $1 }' Gcolumna.fa_Gcolumna.fasta_seqTable.tsv m_singlecopyOrthos.tsv > gcol_seq2ortho.tsv
+
+awk 'NR==FNR { map[$1] = $2; next } { split($2, a, "."); if (a[1] in map) print map[a[1]], $1 }' Maequitube.fa_Maquitube.fasta_seqTable.tsv m_singlecopyOrthos.tsv > maqe_seq2ortho.tsv
+
+awk 'NR==FNR { map[$1] = $2; next } { split($2, a, "."); if (a[1] in map) print map[a[1]], $1 }' Plobata.fa_Plobata.fasta_seqTable.tsv m_singlecopyOrthos.tsv > plob_seq2ortho.tsv
+
+cat amil_seq2ortho.tsv gach_seq2ortho.tsv gast_seq2ortho.tsv gcol_seq2ortho.tsv maqe_seq2ortho.tsv plob_seq2ortho.tsv > allsp_seq2ortho.tsv
+
+###This final file does include instances where an ortholog was matched to anywhere from 1-5 species and not all 6. Future Rscripts describe how to filter out orthologs that did not match every species. 
+
+##Some additional trimming, 
+###Redid concatenation on rep samples that were not true reps from run1 and 2 {insert sample names}
+Gach-C3-1r and keep Gach-C3-1
+Mach-CX-1
+Mach-H3-1-a
+
+###Also concatenate samples that are good.
+
+##Moved to R to check quality metrics of all samples. Outliers were eliminated from the subsequent WGCNA analysis, along with samples ###<10k reads mapped, and samples that were caught to be mislabeled and untraceble
+
+###Most out
+
+###I needed to add column expression values with redundant oligos that were concatenated.
+
+## This is an example, awk '{a[$1] += $2} END {for (i in a) print i, a[i]}' | sort  Amil-C3-2-cat_counts.tab > Amil-C3-2c_counts.tab
+
+CombineExpression.pl *_counts.tab > All_orthos_tab.txt
+
+
+##Have to go a step before and cat sam files and see if turning into count tables works
+Amil-C3-2-cat_counts.tab
+ Amil-C3-1-cat_counts.tab
+ Amil-H1-2-cat_counts.tab
+Gach-H1-3-cat_counts.tab
+ Gach-H3-4-cat_counts.tab
+ Gcol-HX-1-cat_counts.tab
+Maqe-C3-4-cat_counts.tab
+ Maqe-H3-1-cat_counts.tab
+ Gast-H3-1-cat_counts.tab
+Gast-H3-4-cat_counts.tab
+ Plob-C3-2-cat_counts.tab
+ Plob-CX-1-cat_counts.tab
+
+###
+samcount.pl Amil-C3-1-cat.sam all_seq2ortho.tsv aligner=gmapper > Amil-C3-1.sam
+##repeat for remaining samples 
+
+###Future steps in different scripts

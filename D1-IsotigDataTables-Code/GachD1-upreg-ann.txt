@@ -1,0 +1,421 @@
+Durusdinium49151	Elongation factor Tu C-terminal domain
+Durusdinium20148	synthase
+Durusdinium23381	initiation factor 4E
+Durusdinium10398	One of the primary rRNA binding proteins, it binds specifically to the 5'-end of 16S ribosomal RNA
+Durusdinium19602	Polysaccharide deacetylase
+Durusdinium52996	Dynein light chain
+Durusdinium26332	Calcium-binding protein
+Durusdinium40929	helicase superfamily c-terminal domain
+Durusdinium38691	Involved in biosynthesis of the thiamine precursor thiazole. Catalyzes the conversion of NAD and glycine to adenosine diphosphate 5-(2-hydroxyethyl)-4-methylthiazole-2-carboxylic acid (ADT), an adenylated thiazole intermediate. The reaction includes an iron-dependent sulfide transfer from a conserved cysteine residue of the protein to a thiazole intermediate. The enzyme can only undergo a single turnover, which suggests it is a suicide enzyme. May have additional roles in adaptation to various stress conditions and in DNA damage tolerance
+Durusdinium9280	oxidative phosphorylation uncoupler activity
+Durusdinium39828	Catechol O-methyltransferase
+Durusdinium37920	Yip1 domain
+Durusdinium52199	U3 small nucleolar ribonucleoprotein
+Durusdinium11586	Crooked neck-like protein 1
+Durusdinium40803	AARP2CN (NUC121) domain
+Durusdinium4999	DnaJ molecular chaperone homology domain
+Durusdinium47020	protein serine/threonine phosphatase activity
+Durusdinium7508	The N-acetyltransferases (NAT)are enzymes that use acetyl coenzyme A (CoA) to transfer an acetyl group to a substrate, a reaction implicated in various functions from bacterial antibiotic resistance to mammalian circadian rhythm and chromatin remodeling
+Durusdinium1648	2OG-Fe(II) oxygenase superfamily
+Durusdinium50242	dynein heavy chain binding
+Durusdinium23689	Ankyrin repeats (many copies)
+Durusdinium44369	PITH domain
+Durusdinium34250	14-3-3 protein binding
+Durusdinium1357	Source PGD
+Durusdinium51556	Ankyrin repeat domain 52
+Durusdinium24636	Insulinase (Peptidase family M16)
+Durusdinium19571	sedoheptulose-7-phosphate:D-glyceraldehyde-3-phosphate glyceronetransferase activity
+Durusdinium41224	synthetase
+Durusdinium37764	Photosystem II 12 kDa extrinsic protein (PsbU)
+Durusdinium18154	Belongs to the protein kinase superfamily
+Durusdinium29339	MMPL family
+Durusdinium5929	DKCLD (NUC011) domain
+Durusdinium41147	Chlorophyll A-B binding protein
+Durusdinium34121	dual specificity
+Durusdinium41191	Low-potential cytochrome c that plays a role in the oxygen-evolving complex of photosystem II
+Durusdinium40174	Chlorophyll A-B binding protein
+Durusdinium7022	Adaptor complexes medium subunit family
+Durusdinium20354	acid phosphatase activity
+Durusdinium26065	negative regulation of DNA damage checkpoint
+Durusdinium19023	endosomal protein p24b
+Durusdinium43934	Binds specifically to the 3'-terminal U-tract of U6 snRNA
+Durusdinium30758	Catalyzes a two-step reaction, first charging a glutamine molecule by linking its carboxyl group to the alpha-phosphate of ATP, followed by transfer of the aminoacyl-adenylate to its tRNA
+Durusdinium49221	protein polyglutamylation
+Durusdinium41770	Poly(ADP-ribose) polymerase catalytic domain
+Durusdinium36365	S25 ribosomal protein
+Durusdinium33896	mago nashi
+Durusdinium36598	oligosaccharyl transferase activity
+Durusdinium40518	2 iron, 2 sulfur cluster binding
+Durusdinium39257	ATP:ADP antiporter activity
+Durusdinium35400	poly(A)-specific ribonuclease activity
+Durusdinium54381	Dehydrogenase
+Durusdinium42733	Belongs to the AAA ATPase family
+Durusdinium34662	One of the primary rRNA binding proteins, it binds directly near the 3'-end of the 23S rRNA, where it nucleates assembly of the 50S subunit
+Durusdinium33878	cell redox homeostasis
+Durusdinium30493	Haem-NO-binding
+Durusdinium37574	it plays a direct role in the translocation of protons across the membrane
+Durusdinium33077	1-phosphatidylinositol-4-phosphate 5-kinase activity
+Durusdinium17366	DEAD-box ATP-dependent RNA helicase
+Durusdinium4172	aldose 1-epimerase activity
+Durusdinium32537	ER membrane protein complex subunit
+Durusdinium33519	Belongs to the universal ribosomal protein uL22 family
+Durusdinium40890	COG3119 Arylsulfatase A and related enzymes
+Durusdinium26127	DNA-directed RNA polymerase III subunit RPC8. Source PGD
+Durusdinium21882	Domain of unknown function (DUF814)
+Durusdinium40523	zinc finger
+Durusdinium4391	DNA excision repair protein
+Durusdinium24255	Belongs to the peptidase C2 family
+Durusdinium33579	Belongs to the SKP1 family
+Durusdinium6908	cellular oxidant detoxification
+Durusdinium26494	homoserine dehydrogenase activity
+Durusdinium45547	Cwf18 pre-mRNA splicing factor protein
+Durusdinium41226	Eukaryotic translation elongation factor 1 alpha
+Durusdinium6353	Domain found in IF2B/IF5
+Durusdinium5088	DNA-directed RNA polymerase
+Durusdinium55267	Binds specifically to cytosolic chaperonin (c-CPN) and transfers target proteins to it. Binds to nascent polypeptide chain and promotes folding in an environment in which there are many competing pathways for nonnative proteins
+Durusdinium49484	Centrosomal protein
+Durusdinium41085	Fructose-bisphosphate aldolase class-II
+Durusdinium9950	ribosomal protein l22
+Durusdinium48272	Info polymerase (RNA) II (DNA directed) polypeptide H
+Durusdinium43834	STIMATE family
+Durusdinium16933	mitochondrial respiratory chain complex II assembly
+Durusdinium43193	inner dynein arm assembly
+Durusdinium55677	protein binding, bridging
+Durusdinium49403	May play a role in vesicular transport from endoplasmic reticulum to Golgi
+Durusdinium49838	Amidohydrolase family
+Durusdinium47184	CHK2 checkpoint homolog (S. pombe)
+Durusdinium24102	Trafficking protein Mon1
+Durusdinium41073	S-adenosyl-L-homocysteine hydrolase, NAD binding domain
+Durusdinium40838	fumarate reductase
+Durusdinium46240	deSI-like protein At4g17486
+Durusdinium38666	Hsp90 protein
+Durusdinium13091	assists the folding of proteins upon ATP hydrolysis
+Durusdinium29	positive regulation of chromatin silencing at rDNA
+Durusdinium46693	FH protein interacting protein
+Durusdinium13287	PFAM FKBP-type peptidyl-prolyl cis-trans isomerase
+Durusdinium29413	macromolecule glycosylation
+Durusdinium39094	oxoglutarate:malate antiporter activity
+Durusdinium40879	PsaA and PsaB bind P700, the primary electron donor of photosystem I (PSI), as well as the electron acceptors A0, A1 and FX. PSI is a plastocyanin cytochrome c6-ferredoxin oxidoreductase, converting photonic excitation into a charge separation, which transfers an electron from the donor P700 chlorophyll pair to the spectroscopically characterized acceptors A0, A1, FX, FA and FB in turn. Oxidized P700 is reduced on the lumenal side of the thylakoid membrane by plastocyanin or cytochrome c6
+Durusdinium33452	peptidyl-prolyl cis-trans isomerase activity
+Durusdinium12521	calcium:proton antiporter activity
+Durusdinium12696	BTB/POZ domain
+Durusdinium39385	ABC transporter
+Durusdinium40753	Chlorophyll A-B binding protein
+Durusdinium36276	ribosomal protein
+Durusdinium35879	N-terminal domain of galactosyltransferase
+Durusdinium33199	Belongs to the ClpA ClpB family
+Durusdinium132	Belongs to the STXBP unc-18 SEC1 family
+Durusdinium52094	alanine aminotransferase
+Durusdinium54659	Plays a role in vesicular protein sorting
+Durusdinium39516	Sodium:sulfate symporter transmembrane region
+Durusdinium21802	Citrate transporter
+Durusdinium23507	calcium-dependent cysteine-type endopeptidase activity
+Durusdinium51802	oxidoreductase activity
+Durusdinium40000	Fructose-BISphosphate ALDOLASE
+Durusdinium27868	cytochrome C oxidase assembly protein cox11
+Durusdinium56435	Transport protein particle component, Bet3 domain-containing protein
+Durusdinium55787	HD domain
+Durusdinium41028	Chlorophyll A-B binding protein
+Durusdinium41137	Chlorophyll A-B binding protein
+Durusdinium38096	Belongs to the TRAFAC class myosin-kinesin ATPase superfamily. Kinesin family
+Durusdinium32120	Belongs to the universal ribosomal protein uL11 family
+Durusdinium39588	Chlorophyll A-B binding protein
+Durusdinium13430	protein-cysteine S-palmitoyltransferase activity
+Durusdinium37131	ABC transporter
+Durusdinium27238	The RING-variant domain is a C4HC3 zinc-finger like motif found in a number of cellular and viral proteins. Some of these proteins have been shown both in vivo and in vitro to have ubiquitin E3 ligase activity.
+Durusdinium3781	Phosphorylase superfamily
+Durusdinium25326	homocysteine
+Durusdinium29029	PPIases accelerate the folding of proteins. It catalyzes the cis-trans isomerization of proline imidic peptide bonds in oligopeptides
+Durusdinium18262	Protein tyrosine kinase
+Durusdinium44149	Involved in the early part of the secretory pathway
+Durusdinium9331	Ankyrin repeats (many copies)
+Durusdinium32023	Kelch domain-containing protein 2
+Durusdinium28012	Zinc finger, CCHC domain containing 17
+Durusdinium32370	Mitochondrial glycoprotein
+Durusdinium28476	elongation factor-2 kinase activity
+Durusdinium41001	Chlorophyll A-B binding protein
+Durusdinium7781	oligosaccharyl
+Durusdinium15589	Source PGD
+Durusdinium7823	AAA domain
+Durusdinium31609	Peptidyl-prolyl isomerase
+Durusdinium28521	Vacuolar ATP synthase subunit D
+Durusdinium3170	Cytochrome c oxidase is the component of the respiratory chain that catalyzes the reduction of oxygen to water. Subunits 1- 3 form the functional core of the enzyme complex. CO I is the catalytic subunit of the enzyme. Electrons originating in cytochrome c are transferred via the copper A center of subunit 2 and heme A of subunit 1 to the bimetallic center formed by heme A3 and copper B
+Durusdinium19821	guanine deglycation, methylglyoxal removal
+Durusdinium28340	Belongs to the TRAFAC class myosin-kinesin ATPase superfamily. Kinesin family
+Durusdinium41325	COG NOG15344 non supervised orthologous group
+Durusdinium41127	Chlorophyll A-B binding protein
+Durusdinium37459	essential for photochemical activity. FB is the terminal electron acceptor of PSI, donating electrons to ferredoxin. The C-terminus interacts with PsaA B D and helps assemble the protein into the PSI complex. Required for binding of PsaD and PsaE to PSI. PSI is a plastocyanin cytochrome c6- ferredoxin oxidoreductase, converting photonic excitation into a charge separation, which transfers an electron from the donor P700 chlorophyll pair to the spectroscopically characterized acceptors A0, A1, FX, FA and FB in turn
+Durusdinium29405	protein conserved in bacteria
+Durusdinium22486	PPIases accelerate the folding of proteins. It catalyzes the cis-trans isomerization of proline imidic peptide bonds in oligopeptides
+Durusdinium36675	Aldo/keto reductase family
+Durusdinium33283	Zinc-binding dehydrogenase
+Durusdinium54468	RWD domain-containing protein
+Durusdinium46	Replication factor C subunit
+Durusdinium40583	oxidoreductase activity, acting on diphenols and related substances as donors
+Durusdinium46917	ribosomal protein
+Durusdinium34373	PFAM oxidoreductase domain protein
+Durusdinium40124	ATP-dependent RNA helicase
+Durusdinium37542	Catalyzes the GTP-dependent ribosomal translocation step during translation elongation. During this step, the ribosome changes from the pre-translocational (PRE) to the post- translocational (POST) state as the newly formed A-site-bound peptidyl-tRNA and P-site-bound deacylated tRNA move to the P and E sites, respectively. Catalyzes the coordinated movement of the two tRNA molecules, the mRNA and conformational changes in the ribosome
+Durusdinium23980	Belongs to the cytochrome b5 family
+Durusdinium32928	Protein kinase domain
+Durusdinium9780	protein transport
+Durusdinium28201	palmitoyl-(protein) hydrolase activity
+Durusdinium47324	cytoplasmic mRNA processing body assembly
+Durusdinium41081	Belongs to the peptidase C1 family
+Durusdinium2180	Cold shock
+Durusdinium40806	EF-hand domain
+Durusdinium18265	ketol-acid reductoisomerase activity
+Durusdinium3744	Belongs to the TUB family
+Durusdinium22558	positive regulation of telomerase RNA localization to Cajal body
+Durusdinium40037	phosphoglycerate kinase activity
+Durusdinium51641	anthranilate synthase activity
+Durusdinium33698	tpr repeat protein
+Durusdinium15970	essential for photochemical activity. FB is the terminal electron acceptor of PSI, donating electrons to ferredoxin. The C-terminus interacts with PsaA B D and helps assemble the protein into the PSI complex. Required for binding of PsaD and PsaE to PSI. PSI is a plastocyanin cytochrome c6- ferredoxin oxidoreductase, converting photonic excitation into a charge separation, which transfers an electron from the donor P700 chlorophyll pair to the spectroscopically characterized acceptors A0, A1, FX, FA and FB in turn
+Durusdinium14232	DNA-directed 5'-3' RNA polymerase activity
+Durusdinium54870	ATP11 protein
+Durusdinium25663	Reductase C-terminal
+Durusdinium51889	SET (Su(var)3-9, Enhancer-of-zeste, Trithorax) domain
+Durusdinium40203	Photosystem I reaction centre subunit XI
+Durusdinium47774	Pyridoxal-phosphate dependent enzyme
+Durusdinium19111	Platelet-activating factor acetylhydrolase, isoform II
+Durusdinium15202	Peptide methionine sulfoxide reductase
+Durusdinium41298	Belongs to the group II decarboxylase family
+Durusdinium44352	Belongs to the HpcH HpaI aldolase family
+Durusdinium33999	SNF2 family N-terminal domain
+Durusdinium8714	SMP-30/Gluconolaconase/LRE-like region
+Durusdinium39016	electron transfer activity
+Durusdinium38266	The coatomer is a cytosolic protein complex that binds to dilysine motifs and reversibly associates with Golgi non- clathrin-coated vesicles, which further mediate biosynthetic protein transport from the ER, via the Golgi up to the trans Golgi network. Coatomer complex is required for budding from Golgi membranes, and is essential for the retrograde Golgi-to-ER transport of dilysine-tagged proteins
+Durusdinium40939	Chlorophyll A-B binding protein
+Durusdinium6302	Cytochrome C oxidase, cbb3-type, subunit III
+Durusdinium40196	Tubulin is the major constituent of microtubules. It binds two moles of GTP, one at an exchangeable site on the beta chain and one at a non-exchangeable site on the alpha chain
+Durusdinium36979	Ubiquitinyl hydrolase 1
+Durusdinium31005	Phosphomethylpyrimidine kinase
+Durusdinium34456	retrograde transport, endosome to Golgi
+Durusdinium32943	Belongs to the BI1 family
+Durusdinium6205	Belongs to the eukaryotic ribosomal protein eS8 family
+Durusdinium13514	Phenylalanine--tRNA ligase alpha subunit
+Durusdinium6560	ubiquitin-specific protease activity involved in negative regulation of retrograde protein transport, ER to cytosol
+Durusdinium34205	Prolyl 4-hydroxylase alpha subunit homologues.
+Durusdinium15433	oxidation-reduction process
+Durusdinium15919	proton-transporting ATP synthase complex assembly
+Durusdinium40138	Dynein heavy chain
+Durusdinium27464	GDP-fucose protein O-fucosyltransferase
+Durusdinium55440	Small nuclear ribonucleoprotein F
+Durusdinium39908	Component of the cytochrome b6-f complex, which mediates electron transfer between photosystem II (PSII) and photosystem I (PSI), cyclic electron flow around PSI, and state transitions
+Durusdinium237	spectrin binding
+Durusdinium41584	Soluble NSF attachment protein, SNAP
+Durusdinium44668	anaphase-promoting complex-dependent catabolic process
+Durusdinium49081	AP-1 complex subunit
+Durusdinium43380	Belongs to the aldehyde dehydrogenase family
+Durusdinium26413	Cyclic nucleotide-monophosphate binding domain
+Durusdinium38393	PsaA and PsaB bind P700, the primary electron donor of photosystem I (PSI), as well as the electron acceptors A0, A1 and FX. PSI is a plastocyanin cytochrome c6-ferredoxin oxidoreductase, converting photonic excitation into a charge separation, which transfers an electron from the donor P700 chlorophyll pair to the spectroscopically characterized acceptors A0, A1, FX, FA and FB in turn. Oxidized P700 is reduced on the lumenal side of the thylakoid membrane by plastocyanin or cytochrome c6
+Durusdinium42128	Belongs to the ubiquitin-conjugating enzyme family
+Durusdinium1823	helicase activity
+Durusdinium1604	Calcium-dependent protein kinase
+Durusdinium41158	Chlorophyll A-B binding protein
+Durusdinium31129	lysyl-tRNA synthetase
+Durusdinium33406	photosynthetic electron transport in photosystem II
+Durusdinium32565	Arginase family
+Durusdinium37216	FMN-dependent dehydrogenase
+Durusdinium40833	Photosystem I reaction center subunit III
+Durusdinium40887	Belongs to the PEP-utilizing enzyme family
+Durusdinium31237	PRP38 family
+Durusdinium13061	Cyclophilin type peptidyl-prolyl cis-trans isomerase/CLD
+Durusdinium52389	SYF2 splicing factor
+Durusdinium54276	C-terminal region of MMR_HSR1 domain
+Durusdinium39251	MoeA domain protein domain I and II
+Durusdinium19514	mannosyl-oligosaccharide 1,2-alpha-mannosidase activity
+Durusdinium50434	Triose-phosphate Transporter family
+Durusdinium38413	Belongs to the class I-like SAM-binding methyltransferase superfamily
+Durusdinium406	Phytanoyl-CoA dioxygenase (PhyH)
+Durusdinium52555	spliceosomal snRNP assembly
+Durusdinium40036	alpha-ketoacid dehydrogenase activity
+Durusdinium25309	Aldehyde dehydrogenase family
+Durusdinium7335	snRNP Sm proteins
+Durusdinium23879	Belongs to the class-I aminoacyl-tRNA synthetase family
+Durusdinium31845	cell redox homeostasis
+Durusdinium18303	base-excision repair, AP site formation via deaminated base removal
+Durusdinium38063	Dihydroxyacetone kinase
+Durusdinium40132	Endonuclease/Exonuclease/phosphatase family
+Durusdinium21153	oxidation-reduction process
+Durusdinium38498	Catalyzes the rate-limiting step of the oxidative pentose-phosphate pathway, which represents a route for the dissimilation of carbohydrates besides glycolysis
+Durusdinium14242	regulation of protein catabolic process
+Durusdinium2559	phosphopantetheine binding
+Durusdinium54216	peptidyl-prolyl cis-trans isomerase activity
+Durusdinium5741	Belongs to the adaptor complexes medium subunit family
+Durusdinium33781	procollagen galactosyltransferase activity
+Durusdinium38755	Regulator of chromosome condensation (RCC1) repeat
+Durusdinium8406	Belongs to the ubiquitin-conjugating enzyme family
+Durusdinium31295	ER-Golgi trafficking TRAPP I complex 85 kDa subunit
+Durusdinium40789	Belongs to the 14-3-3 family
+Durusdinium23654	Protein tyrosine kinase
+Durusdinium48704	Glyceraldehyde 3-phosphate dehydrogenase, C-terminal domain
+Durusdinium12714	-
+Durusdinium12998	Sec-independent protein translocase protein (TatC)
+Durusdinium42058	U1-like zinc finger
+Durusdinium39248	propanoyl-CoA C-acyltransferase activity
+Durusdinium34412	DNA RNA-binding protein
+Durusdinium18047	belongs to the protein kinase superfamily
+Durusdinium41266	Elongation factor 2
+Durusdinium29798	calcium-binding protein
+Durusdinium30133	ATP citrate synthase activity
+Durusdinium6056	photosynthetic electron transport chain
+Durusdinium17858	Carrier of the growing fatty acid chain in fatty acid biosynthesis
+Durusdinium41925	short chain dehydrogenase reductase family
+Durusdinium9158	synthase
+Durusdinium40117	endonuclease III
+Durusdinium38617	tRNA 2'-phosphotransferase
+Durusdinium39078	ATPase activity, coupled to transmembrane movement of substances
+Durusdinium51719	Zinc finger DHHC domain-containing protein
+Durusdinium21475	pyruvate dehydrogenase (acetyl-transferring) kinase activity
+Durusdinium31552	oligopeptidase activity
+Durusdinium8700	Cleavage stimulation factor subunit 1, dimerisation domain
+Durusdinium20899	Heavy-metal-associated domain
+Durusdinium26737	ATP binding to DnaK triggers the release of the substrate protein, thus completing the reaction cycle. Several rounds of ATP-dependent interactions between DnaJ, DnaK and GrpE are required for fully efficient folding. Also involved, together with DnaK and GrpE, in the DNA replication of plasmids through activation of initiation proteins
+Durusdinium36685	cysteine-type peptidase activity
+Durusdinium30792	structural constituent of ribosome
+Durusdinium39115	sulfite oxidase
+Durusdinium9993	structural constituent of cytoskeleton
+Durusdinium18287	rRNA (adenine-N6,N6-)-dimethyltransferase activity
+Durusdinium17043	GTPase activating protein Gyp51
+Durusdinium39456	Dynein heavy chain, N-terminal region 1
+Durusdinium7199	oxidoreductase activity, acting on the CH-CH group of donors, with a flavin as acceptor
+Durusdinium39103	calcium-transporting ATPase activity
+Durusdinium54331	Radical SAM superfamily
+Durusdinium28009	Microtubule binding
+Durusdinium28379	Protein kinase A catalytic subunit isoform
+Durusdinium13344	ectodermal digestive tract development
+Durusdinium37157	Belongs to the eukaryotic ribosomal protein eS4 family
+Durusdinium50829	E3 ubiquitin-protein ligase
+Durusdinium50085	This protein binds to 23S rRNA in the presence of protein L20
+Durusdinium5376	Phosphoribosyl-ATP
+Durusdinium50683	mRNA 3'-end processing
+Durusdinium34713	Peptidyl-prolyl cis-trans isomerase
+Durusdinium398	Tumor suppressing subtransferable candidate 1
+Durusdinium28785	Repeated motif present between transmembrane helices in cystinosin, yeast ERS1p, mannose-P-dolichol utilization defect 1, and other hypothetical proteins.
+Durusdinium50013	cysteine-type peptidase activity
+Durusdinium15554	microtubule nucleation
+Durusdinium35865	positive regulation of catalytic activity in other organism involved in symbiotic interaction
+Durusdinium53181	PPIases accelerate the folding of proteins. It catalyzes the cis-trans isomerization of proline imidic peptide bonds in oligopeptides
+Durusdinium25811	Belongs to the glycosyl hydrolase 47 family
+Durusdinium19090	Acyl transferase domain in polyketide synthase (PKS) enzymes.
+Durusdinium33892	Belongs to the DEAD box helicase family
+Durusdinium29306	Family with sequence similarity 188, member B
+Durusdinium9767	essential for photochemical activity. FB is the terminal electron acceptor of PSI, donating electrons to ferredoxin. The C-terminus interacts with PsaA B D and helps assemble the protein into the PSI complex. Required for binding of PsaD and PsaE to PSI. PSI is a plastocyanin cytochrome c6- ferredoxin oxidoreductase, converting photonic excitation into a charge separation, which transfers an electron from the donor P700 chlorophyll pair to the spectroscopically characterized acceptors A0, A1, FX, FA and FB in turn
+Durusdinium40926	Belongs to the glyceraldehyde-3-phosphate dehydrogenase family
+Durusdinium41654	ribosomal protein l2
+Durusdinium25216	Methyltransferase domain
+Durusdinium54253	PFAM Integral membrane protein TerC
+Durusdinium38205	Associates with the EF-Tu.GDP complex and induces the exchange of GDP to GTP. It remains bound to the aminoacyl-tRNA.EF- Tu.GTP complex up to the GTP hydrolysis stage on the ribosome
+Durusdinium41611	Belongs to the cullin family
+Durusdinium41430	regulation of cobalamin metabolic process
+Durusdinium40810	Ferredoxin--NADP reductase
+Durusdinium21591	intramolecular oxidoreductase activity, transposing S-S bonds
+Durusdinium52223	PCI domain
+Durusdinium23935	fructose 1,6-bisphosphate 1-phosphatase activity
+Durusdinium41047	Tubulin is the major constituent of microtubules. It binds two moles of GTP, one at an exchangeable site on the beta chain and one at a non-exchangeable site on the alpha chain
+Durusdinium4833	sphingosine N-acyltransferase activity
+Durusdinium27071	PPIases accelerate the folding of proteins. It catalyzes the cis-trans isomerization of proline imidic peptide bonds in oligopeptides
+Durusdinium38501	Photosystem I reaction center subunit IV
+Durusdinium22701	N-terminal conserved domain of Nudc.
+Durusdinium271	Cytochrome C
+Durusdinium31407	PPIases accelerate the folding of proteins. It catalyzes the cis-trans isomerization of proline imidic peptide bonds in oligopeptides
+Durusdinium7884	Ubiquitin associated domain
+Durusdinium15361	interleukin-8 biosynthetic process
+Durusdinium36878	Major Facilitator Superfamily
+Durusdinium37273	Belongs to the protein kinase superfamily
+Durusdinium40383	Manganese-stabilising protein / photosystem II polypeptide
+Durusdinium26821	PPP5 TPR repeat region
+Durusdinium47228	Leucine rich repeat
+Durusdinium41269	Belongs to the TRAFAC class myosin-kinesin ATPase superfamily. Myosin family
+Durusdinium39961	One of the components of the core complex of photosystem II (PSII). PSII is a light-driven water plastoquinone oxidoreductase that uses light energy to abstract electrons from H(2)O, generating O(2) and a proton gradient subsequently used for ATP formation. It consists of a core antenna complex that captures photons, and an electron transfer chain that converts photonic excitation into a charge separation. This subunit is found at the monomer-monomer interface and is required for correct PSII assembly and or dimerization
+Durusdinium1694	Belongs to the universal ribosomal protein uL14 family
+Durusdinium54949	Belongs to the peptidase T1A family
+Durusdinium10690	protein ubiquitination
+Durusdinium13872	Clp protease
+Durusdinium41295	Belongs to the glyceraldehyde-3-phosphate dehydrogenase family
+Durusdinium13314	cysteine-type peptidase activity
+Durusdinium47302	RNA recognition motif
+Durusdinium22876	Rho (Ras homology) subfamily of Ras-like small GTPases
+Durusdinium15108	3'-5' exonuclease domain-containing protein K homology domain-containing protein KH domain-containing protein
+Durusdinium31838	Photosystem I reaction center subunit IV
+Durusdinium29177	Superfamily II DNA RNA helicases, SNF2 family
+Durusdinium49506	phospho-N-acetylmuramoyl-pentapeptide-transferase activity
+Durusdinium18713	B-Box-type zinc finger
+Durusdinium8021	Protein phosphatase, Mg2 Mn2 dependent, 1Na
+Durusdinium31686	Amidohydrolase
+Durusdinium41196	Ferredoxin--NADP reductase
+Durusdinium40841	DNA-dependent RNA polymerase catalyzes the transcription of DNA into RNA using the four ribonucleoside triphosphates as substrates
+Durusdinium41202	protein kinase regulator activity
+Durusdinium4723	3-oxo-behenoyl-CoA reductase activity
+Durusdinium40862	6-phosphofructokinase activity
+Durusdinium51552	Belongs to the uroporphyrinogen decarboxylase family
+Durusdinium9274	Iron-binding zinc finger CDGSH type
+Durusdinium38672	Peroxidase
+Durusdinium24675	ATP-dependent RNA helicase
+Durusdinium55150	ubiquinone-6 biosynthetic process
+Durusdinium44002	Tudor domain
+Durusdinium37195	Leucine-rich repeat
+Durusdinium48027	Belongs to the ubiquitin-conjugating enzyme family
+Durusdinium1807	Tim10 DDP zinc finger domain-containing protein
+Durusdinium28559	Peptidyl-prolyl cis-trans isomerase
+Durusdinium33859	Pre-mRNA-splicing factor ATP-dependent RNA helicase
+Durusdinium41817	Belongs to the peptidase C1 family
+Durusdinium23266	protein folding in endoplasmic reticulum
+Durusdinium49424	Belongs to the HpcH HpaI aldolase family
+Durusdinium14866	polyketide synthase
+Durusdinium12033	Rna polymerase II
+Durusdinium51617	Antibiotic biosynthesis monooxygenase
+Durusdinium1061	GTP binding
+Durusdinium12396	Catalyzes the deamination of 5-methylthioadenosine and S-adenosyl-L-homocysteine into 5-methylthioinosine and S-inosyl-L- homocysteine, respectively. Is also able to deaminate adenosine
+Durusdinium43440	May be involved in fusion of retrograde transport vesicles derived from an endocytic compartment with the Golgi complex
+Durusdinium23883	Belongs to the argininosuccinate synthase family. Type
+Durusdinium24544	ROK family
+Durusdinium15125	Ras of Complex, Roc, domain of DAPkinase
+Durusdinium41036	F(1)F(0) ATP synthase produces ATP from ADP in the presence of a proton or sodium gradient. F-type ATPases consist of two structural domains, F(1) containing the extramembraneous catalytic core and F(0) containing the membrane proton channel, linked together by a central stalk and a peripheral stalk. During catalysis, ATP synthesis in the catalytic domain of F(1) is coupled via a rotary mechanism of the central stalk subunits to proton translocation
+Durusdinium41126	heat shock protein 70
+Durusdinium43520	oligosaccharyl transferase activity
+Durusdinium38694	Belongs to the ClpA ClpB family
+Durusdinium49360	Pyridoxal-phosphate dependent enzyme
+Durusdinium29283	adenyl-nucleotide exchange factor activity
+Durusdinium35218	protein modification by small protein conjugation
+Durusdinium31236	PHD finger-like domain-containing protein
+Durusdinium27936	Belongs to the eukaryotic ribosomal protein eL13 family
+Durusdinium41538	-
+Durusdinium29926	importin subunit
+Durusdinium18481	One of the primary rRNA binding proteins. Required for association of the 30S and 50S subunits to form the 70S ribosome, for tRNA binding and peptide bond formation. It has been suggested to have peptidyltransferase activity
+Durusdinium40632	metallopeptidase activity
+Durusdinium571	Regulatory subunit of the dimeric uba3-ula1 E1 enzyme
+Durusdinium16176	Electron carrier protein. The oxidized form of the cytochrome c heme group can accept an electron from the heme group of the cytochrome c1 subunit of cytochrome reductase. Cytochrome c then transfers this electron to the cytochrome oxidase complex, the final protein carrier in the mitochondrial electron-transport chain
+Durusdinium28424	Alkylated DNA repair protein
+Durusdinium37550	Belongs to the pyruvate kinase family
+Durusdinium18340	UPF0187 protein At3g61320
+Durusdinium44526	Calcium-binding protein
+Durusdinium39968	Belongs to the cytochrome b5 family
+Durusdinium11665	Zn-finger in ubiquitin-hydrolases and other protein
+Durusdinium2233	DHHC palmitoyltransferase
+Durusdinium40805	DNA excision repair protein ERCC-6-like protein
+Durusdinium26069	AFG1-like ATPase
+Durusdinium22538	motif in proteasome subunits, Int-6, Nip-1 and TRIP-15
+Durusdinium16974	Small nuclear ribonucleoprotein
+Durusdinium12031	RNA-binding, Nab2-type zinc finger
+Durusdinium37927	negative regulation of TORC1 signaling
+Durusdinium6298	Catalyzes the formation of S-adenosylmethionine from methionine and ATP
+Durusdinium33049	Belongs to the DHHC palmitoyltransferase family
+Durusdinium40144	acyl-CoA dehydrogenase
+Durusdinium14915	Ribosomal protein L7Ae/L30e/S12e/Gadd45 family
+Durusdinium38174	Ribosomal protein S6e
+Durusdinium10747	ATP-dependent RNA helicase
+Durusdinium15825	Catalyzes the transfer of a phosphate group to glutamate to form L-glutamate 5-phosphate
+Durusdinium28279	Control of topological states of DNA by transient breakage and subsequent rejoining of DNA strands. Topoisomerase II makes double-strand breaks
+Durusdinium33852	regulation of translational termination
+Durusdinium17899	CAAX prenyl protease N-terminal, five membrane helices
+Durusdinium8758	arogenate dehydratase activity
+Durusdinium40925	Phytoene desaturase
+Durusdinium27299	Suppressor of mec-8 and unc-52 protein homolog
+Durusdinium52315	intraciliary retrograde transport
+Durusdinium10619	COG0491 Zn-dependent hydrolases, including glyoxylases
+Durusdinium18731	Polypeptide N-acetylgalactosaminyltransferase 14
+Durusdinium40641	PFAM PsaD
+Durusdinium41062	cellular response to nitrate
+Durusdinium54657	integrin binding

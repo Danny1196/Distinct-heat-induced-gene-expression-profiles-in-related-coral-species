@@ -1,0 +1,232 @@
+
+module load gmapper
+
+#Get ID first
+7
+for file in $(cat ID); do cat /scratch1/danielo7/Redo-GESym/clean/${file}.clean.fastq /scratch1/danielo7/GE_Sym/clean1/${file}.clean.fastq > /scratch1/danielo7/GE-Sym-cat/${file}_cat_clean.fastq; done
+
+#####For Plob combined
+# Read each line from the ID file and create the to-do list
+
+###For test will bowtie this for the test for now.
+module load bowtie2
+module load samtools
+
+export TRANS_FASTA=C15refRaw_iso.fasta
+export TRANS_INDEX=C15refRaw_iso.fasta
+bowtie2-build $TRANS_FASTA $TRANS_INDEX
+bowtie2-inspect $TRANS_INDEX
+samtools faidx $TRANS_INDEX
+
+for i in `cat ./ID`; do echo bowtie2 --threads 16 --no-unal --score-min L,16,1 --local -L 16 -x \$TRANS_INDEX -U $i\_clean.fastq -S $i\_bt2-C15.sam; done > todo
+###In Amil there is an average mapping rate of about 12% to C15refRaw_iso
+
+
+##Maqe now about ~16% mapping rate
+
+##Plob mapping rate at about ~22 percent
+
+##Gcol at around 12% similar to Amil
+
+
+###Have to do again with SHRIMPer or STAR. I know with Shrimper I will get slightly higher mapping stats.
+##had to just copy C15 transcriptome from project directory. Creating a short cut got rejected.
+##redownloaded shrimper locally and redefined path away from Carly's version
+export PATH=/scratch1/danielo7/Run_cat_dedup/clean/SHRiMP_2_2_3/bin:$PATH
+export PATH=/project2/ckenkel26/danielo7/SHRiMP_2_2_3/bin:$PATH
+
+##Have to also do this with concatenated transcriptome
+
+##In addition each transcritpome would have to artificially have sequence identifier tags to later be removed downstream
+##So prior to concatenating, Amil seqs would be identified by amil at the end like, seq_amil
+##and C1 reads will look like seq_C1
+##This is because there are overlapping sequence names between both species
+
+##Well for C1 this actually won't be an issue. Will have to revisit if its an issue for C15
+cat amil.fasta davies_cladeC_feb.fasta > amil_daviesC1.fasta
+
+#while read -r file; do
+#    echo "gmapper ${file}_clean.fastq GCA_947184155.1_Cgoreaui_SCF055-01_genomic.fna -N 1 -o 2 --fastq --strata --qv-offset 33 > ${file}_mapC1.sam" >> todo
+#done < ID
+#echo "To-do list created successfully!"
+##Do C1 for Amil
+#while read -r file; do
+#    echo "gmapper ${file}_clean.fastq GCA_947184155.1_Cgoreaui_SCF055-01_genomic.fna -N 1 -o 2 --fastq --strata --qv-offset 33 > ${file}_mapC1.sam" >> todo
+#done < ID
+#echo "To-do list created successfully!"
+
+##Do C1 for Amil
+while read -r file; do
+    echo "gmapper ${file}_clean.fastq amil_daviesC1.fasta -N 1 -o 2 --fastq --strata --qv-offset 33 > ${file}_mapC1.sam" >> todo
+done < ID
+echo "To-do list created successfully!"
+
+
+##Do C1 for Gcol
+cat gcol_ALL_iso.fasta davies_cladeC_feb.fasta > gcol_daviesC1.fasta
+
+while read -r file; do
+    echo "gmapper ${file}_clean.fastq amil-c15.fasta -N 1 -o 2 --fastq --strata --qv-offset 33 > ${file}_mapC15.sam" >> todo
+done < ID
+echo "To-do list created successfully!"
+
+##Already did C15+Plob awhile ago - just redid the mapping for two concatenated/replicated samples
+
+
+cat amil.fasta C15refRaw.fasta > amil-c15.fasta
+
+##Extra steps
+while read -r file; do
+    echo "gmapper ${file}_clean.fastq gcol_daviesC1.fasta -N 1 -o 2 --fastq --strata --qv-offset 33 > ${file}_mapC1.sam" >> todo
+done < ID
+echo "To-do list created successfully!"
+
+
+###Map to D1 for Gach 
+##I mapped Gach-C1-2 as a test and it mapped to Durusdinium with 28% match rate. So it would be a supplementary analysis to just add for the future 
+##To map, I need to sed out "Trinity" off raw transcriptome and replace Durusdinium with DN for sequence information since isotigs on annotation files are in Durusinium_15590_c0_g1_i2 and in raw fasta they are TRINITY_DN_15590_c0_g1_i2. 
+
+##But annotation author also just did this sed -i 's/TRINITY_DN/Durusdinium/g' Durusdinium.fasta
+cat 102_symbd_transcriptome_nucl.fa gach_ALL_iso.fasta > gach-Durus.fa
+
+
+
+while read -r file; do
+    echo "gmapper ${file}_clean.fastq gach-Durus.fa -N 1 -o 2 --fastq --strata --qv-offset 33 > ${file}_mapD1.sam" >> todo
+done < ID
+echo "To-do list created successfully!"
+
+##Had to do the correct Gach-C1-2 sample seperately
+gmapper ../../Maqe-C1-8_clean.fastq gach-Durus.fa -N 1 -o 2 --fastq --strata --qv-offset 33 > Gach-C1-2_mapD1.sam
+
+##To just get read total from samfiles 
+
+for sam in *.sam; do
+    count=$(awk '$1 !~ /^@/ && $3 ~ /^Durusdinium/ && and($2,4)==0 && and($2,256)==0 && and($2,2048)==0 {c++} END{print c+0}' "$sam")
+    echo "$sam  Durusdinium_mapped_reads=$count"
+done
+
+
+##To get percentages and total reads since launch and array unreliable
+##Ratio of total reads in input sample and unique reads
+grep -c "^+$" sample_clean.fastq
+
+grep -v '^@' yourfile.sam | cut -f1 | sort | uniq | wc -l
+
+#!/bin/bash
+
+for fq in *_clean.fastq; do
+  # derive sample name (strip suffix)
+  sample=${fq%_clean.fastq}
+  sam=${sample}_mapC1.sam
+
+  # total reads from FASTQ
+  total=$(grep -c "^+$" "$fq")
+
+  # unique reads present in SAM
+  mapped=$(grep -v '^@' "$sam" | cut -f1 | sort -u | wc -l)
+
+  # percentage mapped
+  pct=$(echo "scale=2; $mapped/$total*100" | bc)
+
+  echo "$sample: total=$total mapped=$mapped percent=${pct}%"
+done
+
+
+##Run all mappings
+#!/bin/bash
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --partition=main
+#SBATCH --time=4:00:00
+##SBATCH --mem=500GB
+#SBATCH --mail-type=END
+##SBATCH --mail-user=
+#SBATCH --array=1-63 ###Important as everyone one of your jobs will be run in parallel
+
+module perl
+module gcc
+module purge
+eval "$(conda shell.bash hook)"
+conda activate biotools
+
+
+line=$(sed -n -e "$SLURM_ARRAY_TASK_ID p" ToDo.sh)
+
+
+${line}
+
+##Extract stats
+for f in *.sam; do
+  awk 'BEGIN{total=0;unmapped=0} !/^@/{total++; if(and($2,4)) unmapped++}
+       END{mapped=total-unmapped;
+           printf "File: %s\nTotal: %d\nMapped: %d (%.2f%%)\nUnmapped: %d (%.2f%%)\n\n",
+                  FILENAME, total, mapped, mapped/total*100, unmapped, unmapped/total*100}' "$f"
+done
+
+
+
+###samcounts
+ls -1 *.sam | awk -F '-' '{print $1"-"$2"-"$3-$2}' > ID
+
+##For GachD1
+
+cat gach_seq2iso.tab Durusdinium_seq2iso.tab
+
+for file in $(cat ID); do echo "samcount.pl ${file}_mapD1.sam Gach-D1_seq2iso.tab aligner=gmapper > ${file}_mapD1_iso_counts.tab" >> todo; done
+
+##Gach-C1-4 did not map to Durusdinium
+
+
+sed 's/_cat_mapD1_iso_counts\.tab//g' AllCounts.tab > AllCountsNH
+
+
+sed 's/_mapD1_iso_counts\.tab//g' AllCountsNH.tab > AllCountsNH2.tab
+
+awk '$1 !~ /_Durusdinium+$/' AllCountsnh2.tab > AllCounts_GachD1.tab
+
+
+##For Plob
+for file in $(cat ID); do echo "samcount.pl ${file}_mapPlobC.sam PlobC15combined_seq2iso.tab aligner=gmapper > ${file}_mapC1_iso_counts.tab" >> todo; done
+
+##combine count tables
+CombineExpression.pl */mapC1-amil_iso_counts.tab > AllCounts.tab
+
+##edit names in columns
+
+
+##take out specific reads for host to keep symbiont
+awk '$1 !~ /_g[0-9]+$/' AllCounts.tab > AllCounts_PlobC1.tab
+
+
+##Goes up to g18..
+cat AllCountsNH.tab | grep -v 'g' > AllCountsHost.txt
+
+##For Amil C15
+ls -1 *.sam | awk -F '-' '{print $1"-"$2"-"$3-$2}' > ID
+
+for file in $(cat ID); do echo "samcount.pl ${file}_mapC1.sam C1_amil_comb_seq2iso.tab aligner=gmapper > ${file}_mapC1_iso_counts.tab" >> todo; done
+
+##combine count tables
+CombineExpression.pl counts.tab > AllCounts.tab
+
+##edit names in columns
+AllCounts.tab sed -r 's/\/_iso_counts.tab//g' > AllCountsNH.tab
+
+##take out specific reads for host to keep symbiont
+awk '$1 !~ /_amil+$/' AllCounts.tab > AllCounts_AmilC15.tab
+
+###For GcolC1
+ls -1 *.sam | awk -F '-' '{print $1"-"$2"-"$3-$2}' > ID
+
+for file in $(cat ID); do echo "samcount.pl ${file}_mapC1.sam gcol_C1_comb_seq2iso.tab aligner=gmapper > ${file}_mapC1_iso_counts.tab" >> todo; done
+
+##combine count tables
+CombineExpression.pl counts.tab > AllCounts.tab
+
+##edit names in columns
+AllCounts.tab sed -r 's/\/_iso_counts.tab//g' > AllCountsNH.tab
+
+##take out specific reads for host to keep symbiont
+awk '$1 !~ /_g[0-9]+$/' AllCounts.tab > AllCounts_GcolC1.tab
+
